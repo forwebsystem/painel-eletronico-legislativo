@@ -1,0 +1,44 @@
+#!/bin/bash
+
+
+
+branch_atual=$(git branch | grep "*" | sed "s/\* //")
+reflog_message=$(git reflog -1)
+merged_branch_name=$(echo $reflog_message | cut -d" " -f 4 | sed "s/://")
+
+
+
+if [[ $reflog_message =~ "pull" ]]; then
+  
+  echo $branch_atual
+  echo $merged_branch_name
+  
+  if [[ $branch_atual != $merged_branch_name && $merged_branch_name != "-v" && $merged_branch_name != "--progress" ]]; then
+	 echo "----------------------- EPAA!! ----------------------"
+	 echo "ERROR: Você não pode dar PULL em outro branch"
+	 echo "----------------------- ERRO DE PULL ----------------------"
+     git reset --merge HEAD@{1}
+	 exit 1
+	else 
+	 echo "OK: Pull no mesmo branch"
+     exit 0;
+  fi
+  
+fi
+
+
+if [[ $merged_branch_name != "master" ]]; then
+	echo "-----------------------ERRO MERGE MASTER ----------------------"
+	echo "ERROR: Local, você só tem permissão de atualizar o master ao seu branch"
+	echo "-----------------------ERRO DE MERGE ----------------------"
+    git reset --merge HEAD@{1}
+	exit 1
+fi
+
+if [[ $branch_atual == "master" ]]; then
+	echo "-----------------------ERRO DE MERGE ----------------------"
+	echo "ERROR: Você não pode fazer merge no master. Crie um merge request no gitlab."
+	echo "-----------------------ERRO DE MERGE ----------------------"
+    git reset --merge HEAD@{1}
+	exit 1
+fi

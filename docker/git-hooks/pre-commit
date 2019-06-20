@@ -1,0 +1,16 @@
+#!/bin/bash
+
+protected_branch='master'  
+current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\(.*\),\1,')
+
+
+
+if [ $protected_branch = $current_branch ]  
+then  
+    echo "-----------------------ERRO DE COMMIT ----------------------"
+	echo "Você não pode  comitar no branch MASTER. Crie um novo branch para adicionar suas mudanças, e depois você poderá enviar seu código para avaliação."
+    echo "-----------------------ERRO DE COMMIT ----------------------"
+	exit 1 # push will not execute
+else  
+    exit 0 # push will execute
+fi 

@@ -1,0 +1,138 @@
+AH00112: Warning: DocumentRoot [/var/www/html/public] does not exist
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Tue Jun 18 22:16:56.606839 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Tue Jun 18 22:16:56.606905 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Wed Jun 19 00:29:46.438746 2019] [mpm_prefork:notice] [pid 1] AH00169: caught SIGTERM, shutting down
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:11:05.744638 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:11:05.745284 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:43:39.644914 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:43:39.644974 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:47:13.543741 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:47:13.543825 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:51:41.509242 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:51:41.509300 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:53:51.418202 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:53:51.418289 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:55:27.087851 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:55:27.087934 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:56:06.192604 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:56:06.192685 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:57:23.368820 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:57:23.368892 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 21:58:11.392423 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 21:58:11.392498 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:04:07.088339 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:04:07.088418 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:14:55.923307 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:14:55.923380 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:16:05.888595 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:16:05.888700 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:17:11.750027 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:17:11.750127 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:18:30.726212 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:18:30.726284 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:18:56.083673 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:18:56.083742 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:19:55.573406 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:19:55.573494 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:20:31.632125 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:20:31.632208 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:22:31.018626 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:22:31.018692 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:24:02.672970 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:24:02.673571 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:27:50.540179 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:27:50.540262 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:29:35.018110 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:29:35.018184 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:30:35.090827 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:30:35.090900 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:31:51.021866 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:31:51.021953 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:33:14.521846 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:33:14.521923 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:37:36.354204 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:37:36.354302 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:38:03.883054 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:38:03.883138 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:39:12.866318 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:39:12.866393 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:40:20.419548 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:40:20.419618 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:43:10.929267 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:43:10.929364 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:45:59.033170 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:45:59.033236 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:46:17.634715 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:46:17.634790 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:46:31.282529 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:46:31.282596 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.100.0.3. Set the 'ServerName' directive globally to suppress this message
+PHP Warning:  PHP Startup: tideways_xhprof: Unable to initialize module\nModule compiled with module API=20160303\nPHP    compiled with module API=20170718\nThese options need to match\n in Unknown on line 0
+[Wed Jun 19 22:47:11.291288 2019] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.25 (Debian) PHP/7.2.14 configured -- resuming normal operations
+[Wed Jun 19 22:47:11.291399 2019] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
