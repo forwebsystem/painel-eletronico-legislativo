@@ -26,4 +26,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
     Route::get('gadgets', ['as' => 'gadgets.index', 'uses' => 'GadgestController@gadgets']);
     Route::get('gadgets/html/{nome_gadget}', ['as' => 'gadgets.html', 'uses' => 'GadgestController@html']);
 
+
+    Route::get('configuracao/abas', ['as' => 'configuracao.abas', 'uses' => 'ConfiguracaoController@abas']);
+    Route::get('configuracao/configurar/{idAba}', ['as' => 'configuracao.configurar', 'uses' => 'ConfiguracaoController@configurar']);
+    Route::post('configuracao/salvar', ['as' => 'configuracao.salvar', 'uses' => 'ConfiguracaoController@salvar']);
+
 });

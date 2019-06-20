@@ -36,11 +36,6 @@ $(function () {
             '<div class="box box-info">' +
             '   <div class="box-header with-border">' +
             '       <h3 class="box-title">'+gadget['titulo']+'</h3>' +
-            '           <div class="box-tools pull-right">' +
-            '               <button type="button" class="btn btn-box-tool" data-widget="collapse">' +
-            '                   <i class="fa fa-minus"></i>' +
-            '               </button>' +
-            '          </div>' +
             '   </div>' +
             '   <div class="box-body">' +
             '       <i class="fa fa-refresh fa-spin"></i> Carregando aguarde ' +

@@ -3,15 +3,15 @@
 return [
 
     /*
-    |--------------------------------------------------------------------------
-    | Title
-    |--------------------------------------------------------------------------
-    |
-    | The default title of your admin panel, this goes into the title tag
-    | of your page. You can override it per page with the title section.
-    | You can optionally also specify a title prefix and/or postfix.
-    |
-    */
+    | ------------------------------------------------- -------------------------
+    |           Título
+    | ------------------------------------------------- -------------------------
+    |
+    | O título padrão do seu painel de administração, isso vai para a tag de título
+    | da sua página. Você pode substituí-lo por página com a seção de título.
+    | Opcionalmente, você também pode especificar um prefixo de título e / ou um postfix.
+    |
+    */
 
     'title' => 'Votação de Projeto',
 
@@ -20,69 +20,69 @@ return [
     'title_postfix' => '',
 
     /*
-    |--------------------------------------------------------------------------
-    | Logo
-    |--------------------------------------------------------------------------
-    |
-    | This logo is displayed at the upper left corner of your admin panel.
-    | You can use basic HTML here if you want. The logo has also a mini
-    | variant, used for the mini side bar. Make it 3 letters or so
-    |
-    */
+    | ------------------------------------------------- -------------------------
+    |           Logotipo
+    | ------------------------------------------------- -------------------------
+    |
+    | Este logotipo é exibido no canto superior esquerdo do seu painel de administração.
+    | Você pode usar HTML básico aqui, se quiser. O logotipo também tem um mini
+    | variante, usada para a mini barra lateral. Faça 3 letras ou mais
+    |
+    */
 
     'logo' => '<b>Votação </b>Projetos',
 
     'logo_mini' => '<b>V</b>P',
 
     /*
-    |--------------------------------------------------------------------------
-    | Skin Color
-    |--------------------------------------------------------------------------
-    |
-    | Choose a skin color for your admin panel. The available skin colors:
-    | blue, black, purple, yellow, red, and green. Each skin also has a
-    | ligth variant: blue-light, purple-light, purple-light, etc.
-    |
+    | ------------------------------------------------- -------------------------
+    |           Cor da pele
+    | ------------------------------------------------- -------------------------
+    |
+    | Escolha uma cor de pele para o seu painel de administração. As cores da pele disponíveis:
+    | azul, preto, roxo, amarelo, vermelho e verde. Cada pele também tem um
+    | ligth variante: luz azul, luz púrpura, luz púrpura, etc.
+    |
     */
 
     'skin' => 'green',
 
     /*
-    |--------------------------------------------------------------------------
-    | Layout
-    |--------------------------------------------------------------------------
-    |
-    | Choose a layout for your admin panel. The available layout options:
-    | null, 'boxed', 'fixed', 'top-nav'. null is the default, top-nav
-    | removes the sidebar and places your menu in the top navbar
-    |
+    |-------------------------------------------------- ------------------------
+    |           Layout
+    | ------------------------------------------------- -------------------------
+    |
+    | Escolha um layout para o seu painel de administração. As opções de layout disponíveis:
+    | null, 'boxed', 'fixed', 'top-nav'. null é o padrão, top-nav
+    | remove a barra lateral e coloca seu menu na barra de navegação superior
+    |
     */
 
-    'layout' => 'top-nav',
+    'layout' => null,
 
     /*
-    |--------------------------------------------------------------------------
-    | Collapse Sidebar
-    |--------------------------------------------------------------------------
-    |
-    | Here we choose and option to be able to start with a collapsed side
-    | bar. To adjust your sidebar layout simply set this  either true
-    | this is compatible with layouts except top-nav layout option
-    |
+    | ------------------------------------------------- -------------------------
+    |           Recolher barra lateral
+    | ------------------------------------------------- -------------------------
+    |
+    | Aqui escolhemos e opção para poder começar com um lado recolhido
+    | Barra. Para ajustar o layout da barra lateral, basta definir isso como verdadeiro
+    | isso é compatível com layouts, exceto a opção de layout top-nav
+    |
     */
 
     'collapse_sidebar' => false,
 
     /*
-    |--------------------------------------------------------------------------
-    | URLs
-    |--------------------------------------------------------------------------
-    |
-    | Register here your dashboard, logout, login and register URLs. The
-    | logout URL automatically sends a POST request in Laravel 5.3 or higher.
-    | You can set the request to a GET or POST with logout_method.
-    | Set register_url to null if you don't want a register link.
-    |
+    | ------------------------------------------------- -------------------------
+    |           URLs
+    | ------------------------------------------------- -------------------------
+    |
+    | Cadastre aqui seu painel, faça o logout, faça o login e registre os URLs. o
+    | URL de logout envia automaticamente uma solicitação POST no Laravel 5.3 ou superior.
+    | Você pode definir a solicitação para um GET ou POST com logout_method.
+    | Configure register_url para null se você não quiser um link de registro.
+    |
     */
 
     'dashboard_url' => 'home',
@@ -100,101 +100,65 @@ return [
     | Menu Items
     |--------------------------------------------------------------------------
     |
-    | Specify your menu items to display in the left sidebar. Each menu item
-    | should have a text and and a URL. You can also specify an icon from
-    | Font Awesome. A string instead of an array represents a header in sidebar
-    | layout. The 'can' is a filter on Laravel's built in Gate functionality.
+    | Especifique seus itens de menu para exibir na barra lateral esquerda. Cada item de menu
+    | deve ter um texto e um URL. Você também pode especificar um ícone
+    | Fonte Incrível. Uma string em vez de uma matriz representa um cabeçalho na barra lateral
+    | layout. O 'can' é um filtro na funcionalidade Gate do Laravel.
     |
     */
 
     'menu' => [
-        'MAIN NAVIGATION',
         [
-            'text' => 'Blog',
-            'url'  => 'admin/blog',
-            'can'  => 'manage-blog',
+            'text' => 'Principal',
+            'url'  => '/',
+            'icon' => 'home',
         ],
+        'GERAL',
         [
-            'text'        => 'Pages',
-            'url'         => 'admin/pages',
-            'icon'        => 'file',
-            'label'       => 4,
-            'label_color' => 'success',
-        ],
-        'ACCOUNT SETTINGS',
-        [
-            'text' => 'Profile',
+            'text' => 'Projetos de Leis',
             'url'  => 'admin/settings',
-            'icon' => 'user',
+            'icon' => 'balance-scale',
         ],
         [
-            'text' => 'Change Password',
+            'text' => 'Votar',
             'url'  => 'admin/settings',
-            'icon' => 'lock',
+            'icon' => 'legal',
+        ],
+        'CONFIGURAÇÃO',
+
+        [
+            'text' => 'Partidos',
+            'url'  => 'admin/settings',
+            'icon' => 'bank',
         ],
         [
-            'text'    => 'Multilevel',
-            'icon'    => 'share',
+            'text'    => 'Acesso',
+            'icon'    => 'users',
             'submenu' => [
                 [
-                    'text' => 'Level One',
+                    'text' => 'Usuarios',
                     'url'  => '#',
-                ],
-                [
-                    'text'    => 'Level One',
-                    'url'     => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'Level Two',
-                            'url'  => '#',
-                        ],
-                        [
-                            'text'    => 'Level Two',
-                            'url'     => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'Level Three',
-                                    'url'  => '#',
-                                ],
-                                [
-                                    'text' => 'Level Three',
-                                    'url'  => '#',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'Level One',
-                    'url'  => '#',
-                ],
+                    'icon' => 'user',
+                ]
             ],
         ],
-        'LABELS',
         [
-            'text'       => 'Important',
-            'icon_color' => 'red',
-        ],
-        [
-            'text'       => 'Warning',
-            'icon_color' => 'yellow',
-        ],
-        [
-            'text'       => 'Information',
-            'icon_color' => 'aqua',
-        ],
+            'text' => 'Configurações gerais',
+            'url'  => 'admin/configuracao/abas',
+            'icon' => 'sliders',
+        ]
     ],
 
     /*
-    |--------------------------------------------------------------------------
-    | Menu Filters
-    |--------------------------------------------------------------------------
-    |
-    | Choose what filters you want to include for rendering the menu.
-    | You can add your own filters to this array after you've created them.
-    | You can comment out the GateFilter if you don't want to use Laravel's
-    | built in Gate functionality
-    |
+    | ------------------------------------------------- -------------------------
+    | Filtros de Menu
+    | ------------------------------------------------- -------------------------
+    |
+    | Escolha quais filtros você deseja incluir para renderizar o menu.
+    | Você pode adicionar seus próprios filtros a este array depois de criá-los.
+    | Você pode comentar o GateFilter se não quiser usar o Laravel
+    | construído na funcionalidade Gate
+    |
     */
 
     'filters' => [
@@ -203,17 +167,18 @@ return [
         JeroenNoten\LaravelAdminLte\Menu\Filters\SubmenuFilter::class,
         JeroenNoten\LaravelAdminLte\Menu\Filters\ClassesFilter::class,
         JeroenNoten\LaravelAdminLte\Menu\Filters\GateFilter::class,
+        Ferramentas\LaravelAdminLte\Menu\Filters\FiltroPorUsuario::class,
     ],
 
     /*
-    |--------------------------------------------------------------------------
-    | Plugins Initialization
-    |--------------------------------------------------------------------------
-    |
-    | Choose which JavaScript plugins should be included. At this moment,
-    | only DataTables is supported as a plugin. Set the value to true
-    | to include the JavaScript file from a CDN via a script tag.
-    |
+    | ------------------------------------------------- -------------------------
+    | Inicialização de Plugins
+    | ------------------------------------------------- -------------------------
+    |
+    | Escolha quais plug-ins JavaScript devem ser incluídos. Neste momento,
+    | apenas DataTables é suportado como um plugin. Configure o valor para true
+    | para incluir o arquivo JavaScript de um CDN por meio de uma tag de script.
+    |
     */
 
     'plugins' => [
