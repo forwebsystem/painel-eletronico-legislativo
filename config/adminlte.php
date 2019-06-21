@@ -137,7 +137,7 @@ return [
             'submenu' => [
                 [
                     'text' => 'Usuarios',
-                    'url'  => '#',
+                    'url'  => 'admin/usuario',
                     'icon' => 'user',
                 ]
             ],

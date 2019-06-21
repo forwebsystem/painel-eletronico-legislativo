@@ -5,6 +5,7 @@ namespace Votacao\Providers;
 use Illuminate\Support\ServiceProvider;
 use Votacao\Repositories\ConfiguracaoRepository;
 use Votacao\Repositories\ConfiguracaoAbaRepository;
+use Votacao\Repositories\UsuarioRepository;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -20,6 +21,7 @@ class RepositoryServiceProvider extends ServiceProvider
         $repositories = [
             ConfiguracaoRepository::class,
             ConfiguracaoAbaRepository::class,
+            UsuarioRepository::class,
         ];
 
         foreach ($repositories as $repository):

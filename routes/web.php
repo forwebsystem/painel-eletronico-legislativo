@@ -23,6 +23,11 @@ Route::get('/', 'HomeController@index')->name('base');
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], function () {
 
+    Route::resource('usuario', 'UsuarioController');
+    
+    Route::get('usuario/altera-senha/{usuario}', ['as' => 'usuario.alterarSenha', 'uses' => 'UsuarioController@novaSenha']);
+    Route::post('usuario/atualizar-senha/{usuario}', ['as' => 'usuario.atualizarSenha', 'uses' => 'UsuarioController@atualizarSenha']);
+
     Route::get('gadgets', ['as' => 'gadgets.index', 'uses' => 'GadgestController@gadgets']);
     Route::get('gadgets/html/{nome_gadget}', ['as' => 'gadgets.html', 'uses' => 'GadgestController@html']);
 
