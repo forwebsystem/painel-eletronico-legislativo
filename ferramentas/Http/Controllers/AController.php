@@ -33,7 +33,7 @@ abstract class AController extends  BaseController
     public function index()
     {
 
-        $entities = $this->repository->paginate();
+        $entities = $this->repository->orderBy('id', 'desc')->paginate();
 
         if ($this->isJson()) {
             return response()->json($entities);

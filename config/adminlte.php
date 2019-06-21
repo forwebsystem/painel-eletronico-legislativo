@@ -117,7 +117,7 @@ return [
         'GERAL',
         [
             'text' => 'Projetos de Leis',
-            'url'  => 'admin/settings',
+            'url'  => 'admin/projetolei',
             'icon' => 'balance-scale',
             'name' => 'projetosDeLeis'
         ],

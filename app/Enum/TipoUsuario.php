@@ -21,7 +21,7 @@ class TipoUsuario extends AEnum
     public static function lists()
     {
         return [
-            self::GESTOR => 'GESTOR',
+            self::GESTOR => 'Gestor',
             self::PARLAMENTAR => 'Parlamentar',
             self::ADMINISTRADOR => 'Administrador'
         ];
