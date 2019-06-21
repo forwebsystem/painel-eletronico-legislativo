@@ -1299,3 +1299,5 @@
 172.100.0.1 - - [21/Jun/2019:13:10:52 -0300] "GET /admin/gadgets/html/Links HTTP/1.1" 200 1660
 172.100.0.1 - - [21/Jun/2019:13:10:55 -0300] "GET /admin/usuario HTTP/1.1" 200 3556
 172.100.0.1 - - [21/Jun/2019:13:11:39 -0300] "GET /admin/usuario/2/edit HTTP/1.1" 200 3600
+172.100.0.1 - - [21/Jun/2019:13:21:20 -0300] "GET /admin/usuario/2/edit HTTP/1.1" 200 3602
+172.100.0.1 - - [21/Jun/2019:13:21:20 -0300] "GET /favicon.ico HTTP/1.1" 200 295

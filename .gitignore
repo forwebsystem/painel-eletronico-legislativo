@@ -3,7 +3,7 @@
 /public/storage
 /storage/*.key
 /vendor
-/logs
+/logs/*
 .env
 .phpunit.result.cache
 Homestead.json
