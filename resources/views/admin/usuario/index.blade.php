@@ -31,6 +31,7 @@
                     <tr>
                         <td class="col-md-3">Nome</td>
                         <td class="col-md-3">E-mail</td>
+                        <td class="col-md-3">Tipo</td>
                         <td class="col-md-2">Ação</td>
                     </tr>
                     </thead>
@@ -39,6 +40,7 @@
                         <tr>
                             <td>{{ $entity->name }}</td>
                             <td>{{ $entity->email }}</td>
+                            <td>{{ \Votacao\Enum\TipoUsuario::getValue($entity->tipo_usuario) }}</td>
                             <td>
                                 <a href="{{ route('admin.usuario.edit', $entity->id ) }}" class="btn btn-default">
                                     <span class="fa fa-edit"></span>

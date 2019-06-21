@@ -10,6 +10,20 @@ class FiltroPorUsuario implements FilterInterface
 {
     private $activeChecker;
 
+    private $usuarios = [
+        \Votacao\Enum\TipoUsuario::PARLAMENTAR => [
+            'principal',
+            'votar'
+        ],
+        \Votacao\Enum\TipoUsuario::GESTOR => [
+            'principal',
+            'projetosDeLeis',
+            'partidos',
+            'acesso',
+            'usuario'
+        ]
+    ];
+
     public function __construct(ActiveChecker $activeChecker)
     {
         $this->activeChecker = $activeChecker;
@@ -17,8 +31,16 @@ class FiltroPorUsuario implements FilterInterface
 
     public function transform($item, Builder $builder)
     {
+        if( \Auth::user()->tipo_usuario == \Votacao\Enum\TipoUsuario::ADMINISTRADOR ){
+            return $item;
+        }
+
+        if(in_array($item['name'], $this->usuarios[\Auth::user()->tipo_usuario])){
+            return $item;
+        }
+
         // Verificar qual o tipo de usuario que será carregadao
-        return $item;
+        return false;
     }
 }
 

@@ -23,6 +23,7 @@ class Usuario extends AModel
         'name',
         'email',
         'password',
+        'tipo_usuario',
     ];
 
     protected $hidden = [

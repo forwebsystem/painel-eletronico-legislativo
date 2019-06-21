@@ -112,17 +112,20 @@ return [
             'text' => 'Principal',
             'url'  => '/',
             'icon' => 'home',
+            'name' => 'principal',
         ],
         'GERAL',
         [
             'text' => 'Projetos de Leis',
             'url'  => 'admin/settings',
             'icon' => 'balance-scale',
+            'name' => 'projetosDeLeis'
         ],
         [
             'text' => 'Votar',
             'url'  => 'admin/settings',
             'icon' => 'legal',
+            'name' => 'votar'
         ],
         'CONFIGURAÇÃO',
 
@@ -130,15 +133,18 @@ return [
             'text' => 'Partidos',
             'url'  => 'admin/settings',
             'icon' => 'bank',
+            'name' => 'partidos'
         ],
         [
             'text'    => 'Acesso',
             'icon'    => 'users',
+            'name'    => 'acesso',
             'submenu' => [
                 [
                     'text' => 'Usuarios',
                     'url'  => 'admin/usuario',
                     'icon' => 'user',
+                    'name' => 'usuario'
                 ]
             ],
         ],
@@ -146,6 +152,7 @@ return [
             'text' => 'Configurações gerais',
             'url'  => 'admin/configuracao/abas',
             'icon' => 'sliders',
+            'name' => 'configuracao',
         ]
     ],
 

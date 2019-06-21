@@ -5,10 +5,21 @@
     </div>
 </div>
 <div class="form-group">
-    <div class="col-md-8">
+
+    <div class="col-md-4">
         {{ Form::hidden('id') }}
         {{ Form::label('name', 'Nome') }}
         {{ Form::text('name', null, ['class' => 'form-control']) }}
     </div>
 
 </div>
+
+<div class="form-group">
+    
+    <div class="col-md-4">
+        {{ Form::label('tipo_usuario', 'Tipo de usuario') }}
+        {{ Form::select('tipo_usuario', \Votacao\Enum\TipoUsuario::lists(), null, ['class' => 'form-control']) }}
+    </div>
+    
+</div>
+    
