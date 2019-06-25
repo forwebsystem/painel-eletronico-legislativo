@@ -35,7 +35,7 @@ $(function () {
         }).append(
             '<div class="box box-info">' +
             '   <div class="box-header with-border">' +
-            '       <h3 class="box-title">'+gadget['titulo']+'</h3>' +
+            '       <h3 class="box-title">' + gadget['titulo'] + '</h3>' +
             '   </div>' +
             '   <div class="box-body">' +
             '       <i class="fa fa-refresh fa-spin"></i> Carregando aguarde ' +
@@ -45,14 +45,25 @@ $(function () {
 
         linhaGadget.append(div);
 
-        objAjax.sendJson(base_url.concat('/admin/gadgets/html/' + gadget['nome']), {}, function (result) {
+        var carregarConteudoGadget = function () {
 
-            var html = linhaGadget
+            objAjax.sendJson(base_url.concat('/admin/gadgets/html/' + gadget['nome']), {}, function (result) {
+
+                var html = linhaGadget
                     .find('[data-nome=' + gadget['nome'] + ']')
                     .find('.box-body')
-                    .html(result.html);
+                    .html(result.html); 
 
-        })
+                if (result['recarregar_em'] > 0) {
+                    setTimeout(carregarConteudoGadget, 1000 * result['recarregar_em']);
+                }
+
+            })
+
+        };
+
+        carregarConteudoGadget();
+
     }
 
 });

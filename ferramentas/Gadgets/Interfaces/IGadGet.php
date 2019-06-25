@@ -24,6 +24,8 @@ interface IGadGet
 
     public function getColumas();
 
+    public function getTempoRecarregar();
+
     public function html();
 
 

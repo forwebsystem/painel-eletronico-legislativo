@@ -40,6 +40,11 @@ class Links extends AGadgets
         return 12;
     }
 
+    public function getTempoRecarregar()
+    {
+        return 0;
+    }
+
     public function html()
     {
         $links = [

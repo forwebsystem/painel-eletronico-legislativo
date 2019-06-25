@@ -45,6 +45,10 @@
                                 <a href="{{ route('admin.projetolei.edit', $entity->id ) }}" class="btn btn-default">
                                     <span class="fa fa-edit"></span>
                                 </a>
+
+                                <a href="{{ route('admin.projetolei.registrarPresenaca', $entity->id ) }}" class="btn btn-default">
+                                    <span class="fa fa-check"></span>
+                                </a>
                                 
                             </td>
                         </tr>
