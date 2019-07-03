@@ -4,7 +4,7 @@ namespace Votacao\Gadgets;
 
 use Ferramentas\Gadgets\Abstrato\AGadgets;
 
-class VotacaoProjeto extends AGadgets
+class ProjetoLeiVotacao extends AGadgets
 {
 
     private $projetosEmVotacao;
@@ -29,7 +29,7 @@ class VotacaoProjeto extends AGadgets
 
     public function ordem()
     {
-        return 1;
+        return 2;
     }
 
     public function getLinha()
@@ -52,7 +52,7 @@ class VotacaoProjeto extends AGadgets
         $projetosEmVotacao = $this->projetosEmVotacao;
 
         if (is_null($projetosEmVotacao)) {
-            return view('gadgets.votacaoProjeto', compact('projetosEmVotacao'));
+            return view('gadgets.projetoLeiVotacao', compact('projetosEmVotacao'));
         }
 
         if (is_null($projetosEmVotacao->data_presenca)) {
@@ -64,6 +64,6 @@ class VotacaoProjeto extends AGadgets
             $projetosEmVotacao->data_presenca = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $projetosEmVotacao->data_presenca);
         }
 
-        return view('gadgets.votacaoProjeto', compact('projetosEmVotacao'));
+        return view('gadgets.projetoLeiVotacao', compact('projetosEmVotacao'));
     }
 }
