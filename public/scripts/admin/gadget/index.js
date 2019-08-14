@@ -29,9 +29,12 @@ $(function () {
 
         var linhaGadget = html.find('[data-linha=' + linha + ']');
 
-        var div = $('<gadget>', {
+        var 
+        url = base_url.concat('/admin/gadgets/html/' + gadget['nome']),
+        div = $('<gadget>', {
             'class': 'col-xs-12 col-md-' + gadget['columas'],
-            'data-nome': gadget['nome']
+            'data-nome': gadget['nome'],
+            'data-action' : url
         }).append(
             '<div class="box box-info">' +
             '   <div class="box-header with-border">' +
@@ -45,9 +48,10 @@ $(function () {
 
         linhaGadget.append(div);
 
+        
         var carregarConteudoGadget = function () {
 
-            objAjax.sendJson(base_url.concat('/admin/gadgets/html/' + gadget['nome']), {}, function (result) {
+            objAjax.sendJson(url, {}, function (result) {
 
                 var html = linhaGadget
                     .find('[data-nome=' + gadget['nome'] + ']')
@@ -65,5 +69,27 @@ $(function () {
         carregarConteudoGadget();
 
     }
+
+    carregarConteudoGadget = function(gadget) {
+
+        var 
+            linhaGadget = gadget.parents('gadgets'),
+            gadgetUrl = gadget.data('action'),
+            gadgetNome = gadget.data('nome');
+
+        objAjax.sendJson(gadgetUrl, {}, function (result) {
+
+            var html = linhaGadget
+                .find('[data-nome=' + gadgetNome + ']')
+                .find('.box-body')
+                .html(result.html); 
+
+            if (result['recarregar_em'] > 0) {
+                setTimeout(carregarConteudoGadget, 1000 * result['recarregar_em']);
+            }
+
+        })
+
+    };
 
 });

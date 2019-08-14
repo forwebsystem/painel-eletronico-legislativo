@@ -1,6 +1,6 @@
 <div class="info-box @if(is_null($projetosEmVotacao)) bg-yellow @else bg-green @endif">
 
-    <span class="info-box-icon" style="padding-top: 20px;">
+    <span class="info-box-icon" >
         <i class="fa @if(is_null($projetosEmVotacao)) fa-clock-o @else fa-thumbs-o-up @endif"></i>
     </span>
 

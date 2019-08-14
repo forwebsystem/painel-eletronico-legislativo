@@ -4,7 +4,7 @@ namespace Votacao\Repositories\Eloquent;
 
 use Prettus\Repository\Eloquent\BaseRepository;
 use Prettus\Repository\Criteria\RequestCriteria;
-use Votacao\Repositories\projeto_lei_votacaoRepository;
+use Votacao\Repositories\ProjetoLeiVotacaoRepository;
 use Votacao\Model\ProjetoLeiVotacao;
 use Votacao\Validators\ProjetoLeiVotacaoValidator;
 

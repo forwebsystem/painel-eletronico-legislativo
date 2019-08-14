@@ -7,6 +7,7 @@ use Votacao\Http\Requests\ProjetoLeiRequest;
 use Votacao\Model\ProjetoLei;
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
 use Votacao\Repositories\ProjetoLeiRepository;
+use Votacao\Repositories\ProjetoLeiVotacaoRepository;
 
 class ProjetoLeiController extends AController
 {
@@ -76,4 +77,43 @@ class ProjetoLeiController extends AController
             'dados' => $projetoLeiPresenca,
         ]);
     }
+
+
+    public function votar($idProjetoLei, ProjetoLeiVotacaoRepository $projetoLeiVotacaoRepository)
+    {
+
+        $projetoLei = ProjetoLei::find($idProjetoLei);
+
+        $presencaRegistrada = $projetoLeiVotacaoRepository
+            ->findWhere([
+                'projeto_lei_id' => $projetoLei->id,
+                'usuario_id' => \Auth::user()->id,
+            ])
+            ->first();
+
+        if (!is_null($presencaRegistrada)) {
+            return response()->json([
+                'valid' => false,
+                'mensagem' => 'Votação já registrada',
+                'dados' => $presencaRegistrada,
+            ]);
+        }
+
+        $dados = [
+            'projeto_lei_id' => $projetoLei->id,
+            'usuario_id' => \Auth::user()->id,
+            'opcao' => \Request::post('tipo'),
+            'ip_address' => \OwenIt\Auditing\Resolvers\IpAddressResolver::resolve(),
+            'user_agent' => \OwenIt\Auditing\Resolvers\UserAgentResolver::resolve(),
+        ];
+
+        $projetoLeiPresenca = $projetoLeiVotacaoRepository->create($dados);
+
+        return response()->json([
+            'valid' => true,
+            'mensagem' => 'Votação resgistrada com sucesso',
+            'dados' => $projetoLeiPresenca,
+        ]);
+    }
+
 }

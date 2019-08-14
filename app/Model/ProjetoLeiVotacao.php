@@ -12,7 +12,7 @@ use Ferramentas\Model\AModel;
 class ProjetoLeiVotacao extends AModel
 {
 
-    private $table = 'projeto_lei_votacoes';
+    protected $table = 'projeto_lei_votacoes';
     
     /**
      * The attributes that are mass assignable.
@@ -20,7 +20,7 @@ class ProjetoLeiVotacao extends AModel
      * @var array
      */
     protected $fillable = [
-        'projeto_id',
+        'projeto_lei_id',
         'usuario_id',
         'opcao',
         'ip_address',

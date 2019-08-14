@@ -4,6 +4,8 @@ namespace Votacao\RegraDeNegocio;
 
 use Votacao\Model\ProjetoLei as ProjetoLeiModel;
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
+use Votacao\Repositories\ProjetoLeiVotacaoRepository;
+
 
 class ProjetoLei
 {
@@ -57,6 +59,18 @@ class ProjetoLei
         ];
 
         return $projetoLeiPresencaRepository->create($dados);
+    }
+
+    public function getProjetoVotacao(ProjetoLeiModel $projetoLei)
+    {
+        $projetoLeiVotacaoRepository = app(ProjetoLeiVotacaoRepository::class);
+        
+        return $projetoLeiVotacaoRepository
+            ->findWhere([
+                'projeto_lei_id' => $projetoLei->id,
+                'usuario_id' => \Auth::user()->id,
+            ])
+            ->first();
     }
 
 }

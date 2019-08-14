@@ -8,13 +8,13 @@ class ProjetoLeiVotacao extends AGadgets
 {
 
     private $projetosEmVotacao;
+    private $projetoLeiRN;
 
     public function __construct()
     {
-        $projetoLeiRN = new \Votacao\RegraDeNegocio\ProjetoLei();
+        $this->projetoLeiRN = new \Votacao\RegraDeNegocio\ProjetoLei();
 
-        $this->projetosEmVotacao = $projetoLeiRN->getProjetoLeiEmVotacao();
-
+        $this->projetosEmVotacao = $this->projetoLeiRN->getProjetoLeiEmVotacao();
     }
 
     public function getTitulo()
@@ -64,6 +64,8 @@ class ProjetoLeiVotacao extends AGadgets
             $projetosEmVotacao->data_presenca = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $projetosEmVotacao->data_presenca);
         }
 
-        return view('gadgets.projetoLeiVotacao', compact('projetosEmVotacao'));
+        $presencaRegistrada = $this->projetoLeiRN->getProjetoVotacao($projetosEmVotacao);
+
+        return view('gadgets.projetoLeiVotacao', compact('projetosEmVotacao', 'presencaRegistrada'));
     }
 }
