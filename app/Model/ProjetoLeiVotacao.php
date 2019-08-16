@@ -27,4 +27,14 @@ class ProjetoLeiVotacao extends AModel
         'user_agent'
     ];
 
+    public function projetoLei()
+    {
+        return $this->belongsTo(ProjetoLei::class);
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class);
+    }
+
 }

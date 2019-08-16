@@ -21,7 +21,11 @@ class ProjetoLei
     {
         $projetosEmVotacao = $this->repositorio
             ->scopeQuery(function ($query) {
-                return $query->leftJoin('projeto_lei_presencas', 'projeto_lei_id', 'projeto_leis.id');
+                return $query
+                ->leftJoin('projeto_lei_presencas', function($query){
+                    return $query->where('projeto_lei_id', 'projeto_leis.id')
+                                ->where('usuario_id', \Auth::user()->id );
+                } );
             })
             ->findWhere(
                 [

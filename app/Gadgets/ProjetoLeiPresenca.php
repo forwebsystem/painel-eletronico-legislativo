@@ -24,7 +24,7 @@ class ProjetoLeiPresenca extends AGadgets
 
     public function ativo()
     {
-        return true;
+        return false;
     }
 
     public function ordem()

@@ -32,4 +32,13 @@ class ProjetoLei extends Model implements Transformable
         'data_votacao',
     ];
 
+    public function presencas()
+    {
+        return $this->hasMany(ProjetoLeiPresenca::class);
+    }
+
+    public function votacao()
+    {
+      return $this->hasMany(ProjetoLeiVotacao::class);
+    }
 }

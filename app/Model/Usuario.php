@@ -27,6 +27,7 @@ class Usuario extends AModel
     ];
 
     protected $hidden = [
+        'password'
     ];
 
     protected $dates = [

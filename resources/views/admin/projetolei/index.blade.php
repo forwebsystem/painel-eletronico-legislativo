@@ -46,8 +46,8 @@
                                     <span class="fa fa-edit"></span>
                                 </a>
 
-                                <a href="{{ route('admin.projetolei.registrarPresenaca', $entity->id ) }}" class="btn btn-default">
-                                    <span class="fa fa-check"></span>
+                                <a href="{{ route('admin.projetolei.painelVotacao', $entity->id ) }}" title='Painel de votação' target='painel01' class="btn btn-default">
+                                    <span class="fa fa-television"></span>
                                 </a>
                                 
                             </td>

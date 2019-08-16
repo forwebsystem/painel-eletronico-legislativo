@@ -24,4 +24,23 @@ class ProjetoLeiPresenca extends AModel
         'user_agent',
     ];
 
+    public function projetoLei()
+    {
+      return $this->belongsTo(ProjetoLei::class);
+    }
+
+    public function votacao()
+    {
+      return $this->belongsTo(
+            ProjetoLeiVotacao::class, 
+            'projeto_lei_id', 
+            'projeto_lei_id'
+        )->where('usuario_id', $this->usuario_id);
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class);
+    }
+
 }

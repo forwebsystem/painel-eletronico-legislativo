@@ -51,7 +51,7 @@
                         </button>
                     </div>
                     <div class="col-md-4 col-xs-4 text-center">
-                        <button type='submit' data-tipo='votar' value='1' class='btn btn-lg btn-success'>
+                        <button type='submit' data-tipo='votar' value='2' class='btn btn-lg btn-success'>
                             Sim
                         </button>
                         <!-- /.description-block -->

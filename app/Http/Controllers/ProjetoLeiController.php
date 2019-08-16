@@ -5,9 +5,11 @@ namespace Votacao\Http\Controllers;
 use Ferramentas\Http\Controllers\AController;
 use Votacao\Http\Requests\ProjetoLeiRequest;
 use Votacao\Model\ProjetoLei;
+
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
 use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Repositories\ProjetoLeiVotacaoRepository;
+use Votacao\Repositories\UsuarioRepository;
 
 class ProjetoLeiController extends AController
 {
@@ -116,4 +118,12 @@ class ProjetoLeiController extends AController
         ]);
     }
 
+    public function painelVotacao(ProjetoLei $projetoLei, UsuarioRepository $usuario)
+    {
+        $usuarios = $usuario
+        ->orderBy('name', 'asc')
+        ->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR);
+
+        return view("{$this->route}.painel-votacao", compact('projetoLei', 'usuarios'));
+    }
 }
