@@ -46,8 +46,12 @@
                                     <span class="fa fa-edit"></span>
                                 </a>
 
-                                <a href="{{ route('admin.projetolei.painelVotacao', $entity->id ) }}" title='Painel de votação' target='painel01' class="btn btn-default">
+                                <a href="{{ route('admin.projetolei.painelVotacao', $entity->id ) }}" title='Painel de votação' target='painelVotacao' class="btn btn-default">
                                     <span class="fa fa-television"></span>
+                                </a>
+
+                                <a href="{{ route('admin.projetolei.painelTotal', $entity->id ) }}" title='Painel de total' target='painelTotal' class="btn btn-default">
+                                    <span class="fa fa-object-group"></span>
                                 </a>
                                 
                             </td>

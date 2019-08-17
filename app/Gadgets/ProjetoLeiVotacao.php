@@ -24,7 +24,7 @@ class ProjetoLeiVotacao extends AGadgets
 
     public function ativo()
     {
-        return true;
+        return \Auth::user()->tipo_usuario == \Votacao\Enum\TipoUsuario::PARLAMENTAR;
     }
 
     public function ordem()
@@ -39,7 +39,7 @@ class ProjetoLeiVotacao extends AGadgets
 
     public function getColumas()
     {
-        return 6;
+        return 12;
     }
 
     public function getTempoRecarregar()

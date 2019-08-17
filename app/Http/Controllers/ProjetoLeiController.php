@@ -5,7 +5,6 @@ namespace Votacao\Http\Controllers;
 use Ferramentas\Http\Controllers\AController;
 use Votacao\Http\Requests\ProjetoLeiRequest;
 use Votacao\Model\ProjetoLei;
-
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
 use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Repositories\ProjetoLeiVotacaoRepository;
@@ -80,7 +79,6 @@ class ProjetoLeiController extends AController
         ]);
     }
 
-
     public function votar($idProjetoLei, ProjetoLeiVotacaoRepository $projetoLeiVotacaoRepository)
     {
 
@@ -121,9 +119,37 @@ class ProjetoLeiController extends AController
     public function painelVotacao(ProjetoLei $projetoLei, UsuarioRepository $usuario)
     {
         $usuarios = $usuario
-        ->orderBy('name', 'asc')
-        ->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR);
+            ->orderBy('name', 'asc')
+            ->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR);
 
         return view("{$this->route}.painel-votacao", compact('projetoLei', 'usuarios'));
+    }
+
+    public function painelTotal(ProjetoLei $projetoLei, UsuarioRepository $usuario, ProjetoLeiVotacaoRepository $projetoLeiVotacaoRepository, ProjetoLeiPresencaRepository $projetoLeiPresencaRepository)
+    {
+        $quorum = $usuario->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR)->count();
+
+        $totalSim = $projetoLeiVotacaoRepository
+            ->findWhere([
+                'projeto_lei_id' => $projetoLei->id,
+                'opcao' => 2,
+            ])
+            ->count();
+
+        $totalNao = $projetoLeiVotacaoRepository
+            ->findWhere([
+                'projeto_lei_id' => $projetoLei->id,
+                'opcao' => 1,
+            ])
+            ->count();
+
+            $total = $projetoLeiPresencaRepository
+            ->findByField('projeto_lei_id', $projetoLei->id)
+            ->count();
+
+
+        $totalAbs = $total - ($totalNao + $totalSim );
+
+        return view("{$this->route}.painel-total", compact('projetoLei', 'quorum', 'total', 'totalSim', 'totalNao', 'totalAbs'));
     }
 }

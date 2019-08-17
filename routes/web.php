@@ -43,4 +43,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
 
     Route::get('projetoLei/{projetoLei}/painel-votacao', ['as' => 'projetolei.painelVotacao', 'uses' => 'ProjetoLeiController@painelVotacao']);
 
+    Route::get('projetoLei/{projetoLei}/painel-total', ['as' => 'projetolei.painelTotal', 'uses' => 'ProjetoLeiController@painelTotal']);
+
 });
