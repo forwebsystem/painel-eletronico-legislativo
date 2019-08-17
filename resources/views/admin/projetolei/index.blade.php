@@ -24,6 +24,8 @@
             
             </div>
 
+            @include('errors._check')
+            
             <div class="table-responsive">
 
                 <table class="table table-bordered table-striped">
@@ -31,7 +33,8 @@
                     <tr>
                         <td class="col-md-2">Numero da Lei</td>
                         <td class="col-md-4">Titulo</td>
-                        <td class="col-md-3">Status</td>
+                        <td class="col-md-2">Status</td>
+                        <td class="col-md-1">Ir para</td>
                         <td class="col-md-2">Ação</td>
                     </tr>
                     </thead>
@@ -40,19 +43,46 @@
                         <tr>
                             <td>{{ $entity->numero_lei }}</td>
                             <td>{{ $entity->titulo }}</td>
-                            <td>{{ \Votacao\Enum\StatusProjeto::getValue($entity->status) }}</td>
                             <td>
-                                <a href="{{ route('admin.projetolei.edit', $entity->id ) }}" class="btn btn-default">
-                                    <span class="fa fa-edit"></span>
-                                </a>
+                            {{ \Votacao\Enum\StatusProjeto::getValue($entity->status) }}
+                                
+                            </td>
+                            
+                            <td>
+                                @if( $entity->status == \Votacao\Enum\StatusProjeto::AGUARDANDO)
 
-                                <a href="{{ route('admin.projetolei.painelVotacao', $entity->id ) }}" title='Painel de votação' target='painelVotacao' class="btn btn-default">
-                                    <span class="fa fa-television"></span>
-                                </a>
+                                    {!! Html::decode( link_to_route('admin.projetolei.avancaProjeto', '<i class="fa fa-legal"></i> <span class="hidden-xs">Iniciar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::EM_VOTACAO], ['class' => 'btn btn-default btn-sm']) ) !!}
 
-                                <a href="{{ route('admin.projetolei.painelTotal', $entity->id ) }}" title='Painel de total' target='painelTotal' class="btn btn-default">
-                                    <span class="fa fa-object-group"></span>
-                                </a>
+
+                                @elseif( $entity->status == \Votacao\Enum\StatusProjeto::EM_VOTACAO  )
+
+
+                                    {!! Html::decode( link_to_route('admin.projetolei.avancaProjeto', '<i class="fa fa-times"></i> <span class="hidden-xs">Finalizar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::FINALIZADO], ['class' => 'btn btn-default btn-sm']) ) !!}
+
+                                    @endif
+                            </td>
+
+                            <td>
+
+                                {!! Html::decode( link_to_route('admin.projetolei.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                
+                                @switch( $entity->status )
+
+                                @case( \Votacao\Enum\StatusProjeto::EM_VOTACAO  )
+                                    {!! Html::decode( link_to_route('admin.projetolei.painelVotacao', '<i class="fa fa-television"></i> <span class="hidden-xs">Painel de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelVotacao']) ) !!}
+
+                                    {!! Html::decode( link_to_route('admin.projetolei.painelTotal', '<i class="fa fa-object-group"></i> <span class="hidden-xs">Painel de total</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelTotal']) ) !!}
+                                
+                                @break
+                                
+                                @case( \Votacao\Enum\StatusProjeto::FINALIZADO  )
+
+
+                                    {!! Html::decode( link_to_route('admin.projetolei.painelTotal', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                
+                                @break
+
+                                @endswitch
                                 
                             </td>
                         </tr>

@@ -152,4 +152,21 @@ class ProjetoLeiController extends AController
 
         return view("{$this->route}.painel-total", compact('projetoLei', 'quorum', 'total', 'totalSim', 'totalNao', 'totalAbs'));
     }
+
+    public function avancaProjeto(ProjetoLei $projetoLei, $status)
+    {
+
+        if( $status == \Votacao\Enum\StatusProjeto::EM_VOTACAO ){
+            $existeProjetoEmVotacao = $this->repository->findByField("status", \Votacao\Enum\StatusProjeto::EM_VOTACAO )->count();
+
+            if( $existeProjetoEmVotacao > 0){
+                return redirect()->back()->withErrors(['Já existe projeto em votação'])->withInput();
+            }
+        }
+
+        $projetoLei->status = $status;
+        $projetoLei->save();
+
+        return redirect()->back()->with('message', 'Projeto atualizado com sucesso');
+    }
 }
