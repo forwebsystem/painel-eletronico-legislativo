@@ -45,6 +45,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
 
     Route::get('projetoLei/{projetoLei}/painel-total', ['as' => 'projetolei.painelTotal', 'uses' => 'ProjetoLeiController@painelTotal']);
 
-    Route::get('projetoLei/{projetoLei}/avanca-projeto/{novoStatus}', ['as' => 'projetolei.avancaProjeto', 'uses' => 'ProjetoLeiController@avancaProjeto']);
+    Route::get('projetoLei/{projetoLei}/avanca-projeto/{novoStatus}', ['as' => 'projetolei.avancaProjeto', 'uses' => 'ProjetoLeiController@atualizarStatusProjeto']);
 
+
+    Route::get('projetoLei/{projetoLei}/relatorio', ['as' => 'projetolei.relatorio', 'uses' => 'ProjetoLeiController@relatorio']);
 });

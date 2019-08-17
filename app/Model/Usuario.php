@@ -8,10 +8,6 @@
 
 namespace Votacao\Model;
 
-
-use Artesaos\Cidade;
-use Carbon\Carbon;
-use Ferramentas\Helpers\Formatacao;
 use Ferramentas\Model\AModel;
 
 class Usuario extends AModel
@@ -27,7 +23,7 @@ class Usuario extends AModel
     ];
 
     protected $hidden = [
-        'password'
+        'password',
     ];
 
     protected $dates = [
@@ -36,8 +32,6 @@ class Usuario extends AModel
     public function preSave(): array
     {
         return [
-//            'data_nascimento' => $this->data_nascimento->format('Y-m-d'),
-//            'data_validade' => $this->data_validade->format('Y-m-d'),
         ];
     }
 

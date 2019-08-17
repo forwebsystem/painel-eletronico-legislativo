@@ -143,23 +143,22 @@ class ProjetoLeiController extends AController
             ])
             ->count();
 
-            $total = $projetoLeiPresencaRepository
+        $total = $projetoLeiPresencaRepository
             ->findByField('projeto_lei_id', $projetoLei->id)
             ->count();
 
-
-        $totalAbs = $total - ($totalNao + $totalSim );
+        $totalAbs = $total - ($totalNao + $totalSim);
 
         return view("{$this->route}.painel-total", compact('projetoLei', 'quorum', 'total', 'totalSim', 'totalNao', 'totalAbs'));
     }
 
-    public function avancaProjeto(ProjetoLei $projetoLei, $status)
+    public function atualizarStatusProjeto(ProjetoLei $projetoLei, $status)
     {
 
-        if( $status == \Votacao\Enum\StatusProjeto::EM_VOTACAO ){
-            $existeProjetoEmVotacao = $this->repository->findByField("status", \Votacao\Enum\StatusProjeto::EM_VOTACAO )->count();
+        if ($status == \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
+            $existeProjetoEmVotacao = $this->repository->findByField("status", \Votacao\Enum\StatusProjeto::EM_VOTACAO)->count();
 
-            if( $existeProjetoEmVotacao > 0){
+            if ($existeProjetoEmVotacao > 0) {
                 return redirect()->back()->withErrors(['Já existe projeto em votação'])->withInput();
             }
         }
@@ -168,5 +167,52 @@ class ProjetoLeiController extends AController
         $projetoLei->save();
 
         return redirect()->back()->with('message', 'Projeto atualizado com sucesso');
+    }
+
+    public function relatorio(
+        ProjetoLei $projetoLei,
+        UsuarioRepository $usuario,
+        ProjetoLeiVotacaoRepository $projetoLeiVotacaoRepository, ProjetoLeiPresencaRepository $projetoLeiPresencaRepository
+    ) {
+        $usuarios = $usuario
+            ->orderBy('name', 'asc')
+            ->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR);
+
+        $quorum = $usuario->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR)->count();
+
+        $totalSim = $projetoLeiVotacaoRepository
+            ->findWhere([
+                'projeto_lei_id' => $projetoLei->id,
+                'opcao' => 2,
+            ])
+            ->count();
+
+        $totalNao = $projetoLeiVotacaoRepository
+            ->findWhere([
+                'projeto_lei_id' => $projetoLei->id,
+                'opcao' => 1,
+            ])
+            ->count();
+
+        $total = $projetoLeiPresencaRepository
+            ->findByField('projeto_lei_id', $projetoLei->id)
+            ->count();
+
+        $totalAbs = $total - ($totalNao + $totalSim);
+
+        // return view("{$this->route}.relatorio", compact('projetoLei', 'usuarios', 'quorum', 'total', 'totalSim', 'totalNao', 'totalAbs'));
+
+        $data = [
+            'projetoLei' => $projetoLei,
+            'usuarios' => $usuarios,
+            'quorum' => $quorum,
+            'total' => $total,
+            'totalSim' => $totalSim,
+            'totalNao' => $totalNao,
+            'totalAbs' => $totalAbs,
+        ];
+
+        $pdf = \PDF::loadView("{$this->route}.relatorio", $data);
+        return $pdf->download('relatorio_votacao.pdf');
     }
 }

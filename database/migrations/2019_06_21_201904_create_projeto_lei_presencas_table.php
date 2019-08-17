@@ -25,7 +25,7 @@ class CreateProjetoLeiPresencasTable extends Migration
 			
 			$table->timestamps();
 			
-			$table->unique('projeto_lei_id', 'usuario_id');
+			$table->unique(['projeto_lei_id', 'usuario_id']);
 			$table->foreign('projeto_lei_id')->references('id')->on('projeto_leis');
 			$table->foreign('usuario_id')->references('id')->on('users');
 

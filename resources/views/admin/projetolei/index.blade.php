@@ -25,7 +25,7 @@
             </div>
 
             @include('errors._check')
-            
+
             <div class="table-responsive">
 
                 <table class="table table-bordered table-striped">
@@ -78,7 +78,7 @@
                                 @case( \Votacao\Enum\StatusProjeto::FINALIZADO  )
 
 
-                                    {!! Html::decode( link_to_route('admin.projetolei.painelTotal', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projetolei.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                                 @break
 

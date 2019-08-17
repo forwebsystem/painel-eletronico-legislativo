@@ -2,19 +2,15 @@
 
 namespace Votacao\Model;
 
-use Illuminate\Database\Eloquent\Model;
-use Prettus\Repository\Contracts\Transformable;
-use Prettus\Repository\Traits\TransformableTrait;
+use Ferramentas\Model\AModel;
 
 /**
  * Class ProjetoLei.
  *
  * @package namespace Votacao\Model;
  */
-class ProjetoLei extends Model implements Transformable
+class ProjetoLei extends AModel 
 {
-    use TransformableTrait;
-
     /**
      * The attributes that are mass assignable.
      *

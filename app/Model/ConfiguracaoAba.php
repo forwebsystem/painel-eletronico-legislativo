@@ -9,7 +9,7 @@ use Ferramentas\Model\AModel;
  *
  * @package namespace Votacao\Model;
  */
-class ConfiguracaoAba extends  AModel
+class ConfiguracaoAba extends AModel
 {
 
     /**
