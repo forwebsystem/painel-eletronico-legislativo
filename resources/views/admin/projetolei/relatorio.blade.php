@@ -23,49 +23,39 @@
                   <th class='col-md-2'>Opção escolhida</th>
                 </tr>
                 
-                    @foreach($usuarios as $usuario )
+                    @foreach($projetoLei->getQuorum()->orderBy('name', 'asc')->get() as $usuario )
 
-                        @php 
-                            $bgColor = 'bg-gray';
-                            $voto = 'ABS';
-                        @endphp
-
-                        @foreach ($projetoLei->presencas as $presenca)
-                        
-                            @if( $presenca->usuario->id != $usuario->id)
-                                @continue
-                            @endif
-                            
-                            @if(is_null($presenca->votacao))
+                        @switch($usuario->opcao)
+                            @case('1')
+                                @php 
+                                    $bgColor = 'bg-red';
+                                    $voto = 'Não';
+                                @endphp
+                                @break
+                            @case('2')
+                                @php 
+                                    $bgColor = 'bg-green'; 
+                                    $voto = 'Sim';
+                                @endphp
+                                @break
+                            @case('3')
                                 @php 
                                     $bgColor = 'bg-yellow';
                                     $voto = 'ABS';
                                 @endphp
-                                @continue
-                            @endif
-                            
-                            @switch($presenca->votacao->opcao)
-                                @case('1')
-                                    @php 
-                                        $bgColor = 'bg-red';
-                                        $voto = 'Não';
-                                    @endphp
-                                    @break
-                                @case('2')
-                                    @php 
-                                        $bgColor = 'bg-green'; 
-                                        $voto = 'Sim';
-                                    @endphp
-                                    @break
-                            @endswitch
-
-                        @endforeach
+                                @break
+                            @default
+                                @php 
+                                    $bgColor = 'bg-gray';
+                                    $voto = 'ABS';
+                                @endphp
+                                @break
+                        @endswitch
                             
                         <tr>
                             <td>{{ $usuario->name  }}</td>
-                            
                             <td>
-                                <span class="badge {{ $bgColor }}">{{ $voto }}</span>
+                                <span class="badge {{ $bgColor }}"> {{ $voto }}</span>
                             </td>
                         </tr>
                         
@@ -74,6 +64,7 @@
                  </tbody>
               </table>
               <hr />
+             
               <table class="table table-bordered">
                 <tbody>
                 <tr>
@@ -83,28 +74,29 @@
                 
                 <tr>
                     <td>Sim</td>
-                    <td>{{ $totalSim }}</td>
+                    <td>{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count() }}</td>
                 </tr>
                 <tr>
                     <td>Não</td>
-                    <td>{{ $totalNao }}</td>
+                    <td>{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count() }}</td>
                 </tr>
-                <tr>
+                <tr >
                     <td>Abstençõe</td>
-                    <td>{{ $totalAbs }}</td>
+                    <td>{{$projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count()}}</td>
                 </tr>
                 <tr>
                     <td>Total</td>
-                    <td>{{ $total }}</td>
+                    <td>{{ $projetoLei->getPresencas()->count() }}</td>
                 </tr>
 
                 <tr>
                     <td>Quorum</td>
-                    <td>{{ $quorum }}</td>
+                    <td>{{ $projetoLei->getQuorum()->count() }}</td>
                 </tr>
-                        
+                
                 </tbody>
               </table>
+              
             </div>
         
         <!-- /.box-footer -->

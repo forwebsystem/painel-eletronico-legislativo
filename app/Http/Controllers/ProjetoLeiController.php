@@ -8,7 +8,6 @@ use Votacao\Model\ProjetoLei;
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
 use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Repositories\ProjetoLeiVotacaoRepository;
-use Votacao\Repositories\UsuarioRepository;
 
 class ProjetoLeiController extends AController
 {
@@ -116,40 +115,22 @@ class ProjetoLeiController extends AController
         ]);
     }
 
-    public function painelVotacao(ProjetoLei $projetoLei, UsuarioRepository $usuario)
+    public function painelVotacao(ProjetoLei $projetoLei)
     {
-        $usuarios = $usuario
-            ->orderBy('name', 'asc')
-            ->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR);
+        if ($projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
+            return redirect()->back()->withErrors(['Só e possível acessar informações de projeto em votação'])->withInput();
+        }
 
-        return view("{$this->route}.painel-votacao", compact('projetoLei', 'usuarios'));
+        return view("{$this->route}.painel-votacao", compact('projetoLei'));
     }
 
-    public function painelTotal(ProjetoLei $projetoLei, UsuarioRepository $usuario, ProjetoLeiVotacaoRepository $projetoLeiVotacaoRepository, ProjetoLeiPresencaRepository $projetoLeiPresencaRepository)
+    public function painelTotal(ProjetoLei $projetoLei)
     {
-        $quorum = $usuario->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR)->count();
+        if ($projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
+            return redirect()->back()->withErrors(['Só e possível acessar informações de projeto em votação'])->withInput();
+        }
 
-        $totalSim = $projetoLeiVotacaoRepository
-            ->findWhere([
-                'projeto_lei_id' => $projetoLei->id,
-                'opcao' => 2,
-            ])
-            ->count();
-
-        $totalNao = $projetoLeiVotacaoRepository
-            ->findWhere([
-                'projeto_lei_id' => $projetoLei->id,
-                'opcao' => 1,
-            ])
-            ->count();
-
-        $total = $projetoLeiPresencaRepository
-            ->findByField('projeto_lei_id', $projetoLei->id)
-            ->count();
-
-        $totalAbs = $total - ($totalNao + $totalSim);
-
-        return view("{$this->route}.painel-total", compact('projetoLei', 'quorum', 'total', 'totalSim', 'totalNao', 'totalAbs'));
+        return view("{$this->route}.painel-total", compact('projetoLei'));
     }
 
     public function atualizarStatusProjeto(ProjetoLei $projetoLei, $status)
@@ -169,47 +150,13 @@ class ProjetoLeiController extends AController
         return redirect()->back()->with('message', 'Projeto atualizado com sucesso');
     }
 
-    public function relatorio(
-        ProjetoLei $projetoLei,
-        UsuarioRepository $usuario,
-        ProjetoLeiVotacaoRepository $projetoLeiVotacaoRepository, ProjetoLeiPresencaRepository $projetoLeiPresencaRepository
-    ) {
-        $usuarios = $usuario
-            ->orderBy('name', 'asc')
-            ->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR);
+    public function relatorio(ProjetoLei $projetoLei)
+    {
 
-        $quorum = $usuario->findByField("tipo_usuario", \Votacao\Enum\TipoUsuario::PARLAMENTAR)->count();
-
-        $totalSim = $projetoLeiVotacaoRepository
-            ->findWhere([
-                'projeto_lei_id' => $projetoLei->id,
-                'opcao' => 2,
-            ])
-            ->count();
-
-        $totalNao = $projetoLeiVotacaoRepository
-            ->findWhere([
-                'projeto_lei_id' => $projetoLei->id,
-                'opcao' => 1,
-            ])
-            ->count();
-
-        $total = $projetoLeiPresencaRepository
-            ->findByField('projeto_lei_id', $projetoLei->id)
-            ->count();
-
-        $totalAbs = $total - ($totalNao + $totalSim);
-
-        // return view("{$this->route}.relatorio", compact('projetoLei', 'usuarios', 'quorum', 'total', 'totalSim', 'totalNao', 'totalAbs'));
+        return view("{$this->route}.relatorio", compact('projetoLei'));
 
         $data = [
             'projetoLei' => $projetoLei,
-            'usuarios' => $usuarios,
-            'quorum' => $quorum,
-            'total' => $total,
-            'totalSim' => $totalSim,
-            'totalNao' => $totalNao,
-            'totalAbs' => $totalAbs,
         ];
 
         $pdf = \PDF::loadView("{$this->route}.relatorio", $data);

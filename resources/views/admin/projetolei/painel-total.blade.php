@@ -18,17 +18,9 @@
         <div class="box-body">
             <div class="row">
 
-                @if( $projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO)
-                    <div class="col-md-12">
-                        <div class=" alert alert-danger">
-                            Só e possível acessar informações de projeto em votação
-                        </div>
-                    </div>
-                @else 
-
                 <div class="col-sm-4 border-right">
                   <div class="description-block bg-green">
-                    <h5 class="description-header">{{ $totalSim }}</h5>
+                    <h5 class="description-header">{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count() }}</h5>
                     <span class="description-text">SIM</span>
                   </div>
                   <!-- /.description-block -->
@@ -36,7 +28,7 @@
                 <!-- /.col -->
                 <div class="col-sm-4 border-right">
                   <div class="description-block bg-red">
-                    <h5 class="description-header">{{ $totalNao }}</h5>
+                    <h5 class="description-header">{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count() }}</h5>
                     <span class="description-text">NÃO</span>
                   </div>
                   <!-- /.description-block -->
@@ -44,7 +36,7 @@
                 <!-- /.col -->
                 <div class="col-sm-4">
                   <div class="description-block bg-blue">
-                    <h5 class="description-header">{{ $total }}</h5>
+                    <h5 class="description-header">{{ $projetoLei->getPresencas()->count() }}</h5>
                     <span class="description-text">TOTAL</span>
                   </div>
                   <!-- /.description-block -->
@@ -54,7 +46,7 @@
               <div class="row">
                 <div class="col-sm-6 border-right">
                   <div class="description-block bg-yellow">
-                    <h5 class="description-header">{{ $totalAbs }}</h5>
+                    <h5 class="description-header">{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count() }}</h5>
                     <span class="description-text">ABS</span>
                   </div>
                   <!-- /.description-block -->
@@ -64,7 +56,7 @@
                 <!-- /.col -->
                 <div class="col-sm-4">
                   <div class="description-block">
-                    <h5 class="description-header">{{ $quorum }}</h5>
+                    <h5 class="description-header">{{ $projetoLei->getQuorum()->count() }}</h5>
                     <span class="description-text">Quórum</span>
                   </div>
                   <!-- /.description-block -->
@@ -72,7 +64,6 @@
                 <!-- /.col -->
               </div>
 
-              @endif
 
               <!-- /.row -->
             </div>
