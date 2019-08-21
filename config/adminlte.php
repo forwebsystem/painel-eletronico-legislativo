@@ -13,9 +13,9 @@ return [
     |
     */
 
-    'title' => 'Votação de Projeto',
+    'title' => 'Painel eletrônico legislativo',
 
-    'title_prefix' => 'Votação de Projeto',
+    'title_prefix' => 'PEL :: ',
 
     'title_postfix' => '',
 
@@ -30,9 +30,9 @@ return [
     |
     */
 
-    'logo' => '<b>Votação </b>Projetos',
+    'logo' => '<b>Painel </b>Eletrônico',
 
-    'logo_mini' => '<b>V</b>P',
+    'logo_mini' => '<b>P</b>E',
 
     /*
     | ------------------------------------------------- -------------------------
