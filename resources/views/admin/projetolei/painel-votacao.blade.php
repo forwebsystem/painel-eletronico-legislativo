@@ -9,7 +9,10 @@
         <div class="box box-danger">
 
             <div class="box-header with-border">
-                <h3 class="box-title">
+                <h3 class="box-title text-info text-uppercase" style='font-size: {{
+                                \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
+                            }}'>
+                    {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
                     {{ $projetoLei->numero_lei }} {{ $projetoLei->titulo }}
                 </h3>
             </div>
@@ -43,8 +46,10 @@
                     @endswitch
                         
                     <div class="col-md-6">
-                        <div class="description-block {{ $bgColor }} text-left" style='padding: 5px 15px'>
-                            <h5 style='font-size: 25px' class="description-header">
+                        <div class="description-block {{ $bgColor }} text-left text-uppercase" style='padding: 5px 15px'>
+                            <h5 style='font-size: {{
+                                \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
+                            }}' class="description-header">
                             {{ $usuario->name  }}
                             </h5>
                         </div>
@@ -64,8 +69,18 @@
     </div>
 @stop
 
+<style>
+    .lockscreen {
+        background: {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_cor', '#d2d6de') }}!important
+    }
+    .box-danger {
+        background: {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_cor_painel', '#fff')}}!important
+    }
+</style>
+
 <script>
+    var tempoReload = '{{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_tempo_recarregar','5')}}';
     setTimeout(function(){
-        location.reload();
-    }, 5000);
+         location.reload();
+    }, tempoReload * 1000);
 </script>

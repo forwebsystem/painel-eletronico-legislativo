@@ -10,7 +10,8 @@
         <div class="box box-danger">
 
             <div class="box-header with-border">
-                <h3 class="box-title">
+                <h3 class="box-title text-bold text-info text-uppercase ">
+                  {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
                     {{ $projetoLei->numero_lei }} {{ $projetoLei->titulo }}
                 </h3>
             </div>
@@ -18,49 +19,21 @@
         <div class="box-body">
             <div class="row">
 
-                <div class="col-sm-4 border-right">
-                  <div class="description-block bg-green">
-                    <h5 class="description-header">{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count() }}</h5>
-                    <span class="description-text">SIM</span>
+              @foreach ($totais as $total)
+                  
+                <div class="col-sm-{{$total['columas']}} " >
+                  <div class="description-block {{$total['classe']}}" >
+                    <h5 style='font-size: {{
+                      \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_fonte', '15px')
+                  }}' class="description-header">{{ $total['total'] }}</h5>
+                    <span style='font-size: {{
+                      \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_fonte', '15px')
+                  }}' class="description-text">{{ $total['texto']}}</span>
                   </div>
                   <!-- /.description-block -->
                 </div>
-                <!-- /.col -->
-                <div class="col-sm-4 border-right">
-                  <div class="description-block bg-red">
-                    <h5 class="description-header">{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count() }}</h5>
-                    <span class="description-text">NÃO</span>
-                  </div>
-                  <!-- /.description-block -->
-                </div>
-                <!-- /.col -->
-                <div class="col-sm-4">
-                  <div class="description-block bg-blue">
-                    <h5 class="description-header">{{ $projetoLei->getPresencas()->count() }}</h5>
-                    <span class="description-text">TOTAL</span>
-                  </div>
-                  <!-- /.description-block -->
-                </div>
-                <!-- /.col -->
-              </div>
-              <div class="row">
-                <div class="col-sm-6 border-right">
-                  <div class="description-block bg-yellow">
-                    <h5 class="description-header">{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count() }}</h5>
-                    <span class="description-text">ABS</span>
-                  </div>
-                  <!-- /.description-block -->
-                </div>
-                <!-- /.col -->
-                
-                <!-- /.col -->
-                <div class="col-sm-4">
-                  <div class="description-block">
-                    <h5 class="description-header">{{ $projetoLei->getQuorum()->count() }}</h5>
-                    <span class="description-text">Quórum</span>
-                  </div>
-                  <!-- /.description-block -->
-                </div>
+
+              @endforeach
                 <!-- /.col -->
               </div>
 
@@ -74,8 +47,18 @@
 </div>
 @stop
 
+<style>
+    .lockscreen {
+        background: {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_cor', '#d2d6de') }}!important
+    }
+    .box-danger {
+        background: {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_cor_painel', '#fff')}}!important
+    }
+</style>
+
 <script>
+    var tempoReload = '{{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_tempo_recarregar','5')}}';
     setTimeout(function(){
-        location.reload();
-    }, 5000);
+         location.reload();
+    }, tempoReload * 1000);
 </script>

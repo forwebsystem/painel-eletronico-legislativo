@@ -13,19 +13,24 @@ use Ferramentas\Componente\AComponente;
 
 class Number extends AComponente
 {
-    protected $opcoes = [];
+    protected $min = 0;
+    protected $max = 0;
 
     public function html()
     {
         $titulo = Form::label($this->id, $this->descricao);
 
-        /** @var \Illuminate\Support\HtmlString $select */
-        $select = Form::number($this->id, $this->valor, $this->opcoesCopmponente);
+        $opcoes = array_merge($this->opcoesCopmponente, [
+            'min' => $this->min,
+            'max' => $this->max,
+        ]);
+        /** @var \Illuminate\Support\HtmlString $number */
+        $number = Form::number($this->id, $this->valor, $opcoes);
 
         return
             '<div>' .
             $titulo->toHtml() .
-            $select->toHtml() .
+            $number->toHtml() .
             "<small>{$this->ajuda}</small>" .
             "</div>";
     }

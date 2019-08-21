@@ -118,7 +118,10 @@ class ProjetoLeiController extends AController
     public function painelVotacao(ProjetoLei $projetoLei)
     {
         if ($projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
-            return redirect()->back()->withErrors(['Só e possível acessar informações de projeto em votação'])->withInput();
+            return redirect()
+                ->route('home')
+                ->withErrors(['Só e possível acessar informações de projeto em votação'])
+                ->withInput();
         }
 
         return view("{$this->route}.painel-votacao", compact('projetoLei'));
@@ -127,22 +130,63 @@ class ProjetoLeiController extends AController
     public function painelTotal(ProjetoLei $projetoLei)
     {
         if ($projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
-            return redirect()->back()->withErrors(['Só e possível acessar informações de projeto em votação'])->withInput();
+            return redirect()
+                ->route('home')
+                ->withErrors(['Só e possível acessar informações de projeto em votação'])
+                ->withInput();
         }
 
-        return view("{$this->route}.painel-total", compact('projetoLei'));
+        $totais = [
+            [
+                'texto' => 'SIM',
+                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count(),
+                'classe' => 'bg-green',
+                'columas' => '4'
+            ], [
+                'texto' => 'NÃO',
+                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count(),
+                'classe' => 'bg-red',
+                'columas' => '4'
+            ], [
+                'texto' => 'Total',
+                'total' => $projetoLei->getPresencas()->count(),
+                'classe' => 'bg-blue',
+                'columas' => '4'
+            ], [
+                'texto' => 'Abstenção',
+                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
+                'classe' => 'bg-yellow',
+                'columas' => '6'
+            ], [
+                'texto' => 'Quorum',
+                'total' => $projetoLei->getQuorum()->count(),
+                'classe' => 'bg-gray',
+                'columas' => '6'
+            ], 
+        ];
+
+        return view("{$this->route}.painel-total", compact('projetoLei', 'totais'));
     }
 
     public function atualizarStatusProjeto(ProjetoLei $projetoLei, $status)
     {
 
-        if ($status == \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
-            $existeProjetoEmVotacao = $this->repository->findByField("status", \Votacao\Enum\StatusProjeto::EM_VOTACAO)->count();
+        switch($status):
+            case \Votacao\Enum\StatusProjeto::EM_VOTACAO:
+                $existeProjetoEmVotacao = $this->repository->findByField("status", \Votacao\Enum\StatusProjeto::EM_VOTACAO)->count();
 
-            if ($existeProjetoEmVotacao > 0) {
-                return redirect()->back()->withErrors(['Já existe projeto em votação'])->withInput();
-            }
-        }
+                if ($existeProjetoEmVotacao > 0) {
+                    return redirect()
+                        ->route('home')
+                        ->withErrors(['Já existe projeto em votação'])
+                        ->withInput();
+                }
+            break;
+            case \Votacao\Enum\StatusProjeto::FINALIZADO:
+                $projetoLei->data_votacao = date('Y-m-d');
+            break;
+
+        endswitch;
 
         $projetoLei->status = $status;
         $projetoLei->save();
@@ -153,10 +197,30 @@ class ProjetoLeiController extends AController
     public function relatorio(ProjetoLei $projetoLei)
     {
 
-        return view("{$this->route}.relatorio", compact('projetoLei'));
+        $totais = [
+            [
+                'texto' => 'Sim',
+                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count(),
+            ], [
+                'texto' => 'Não',
+                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count(),
+            ], [
+                'texto' => 'Total',
+                'total' => $projetoLei->getPresencas()->count(),
+            ], [
+                'texto' => 'Abstenção',
+                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
+            ], [
+                'texto' => 'Quorum',
+                'total' => $projetoLei->getQuorum()->count(),
+            ], 
+        ];
+
+        return view("{$this->route}.relatorio", compact('projetoLei', 'totais'));
 
         $data = [
             'projetoLei' => $projetoLei,
+            'totais' => $totais
         ];
 
         $pdf = \PDF::loadView("{$this->route}.relatorio", $data);

@@ -9,7 +9,8 @@
         <div class="box box-danger">
 
             <div class="box-header with-border">
-                <h3 class="box-title">
+                <h3 class="box-title text-uppercase">
+                    {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
                     {{ $projetoLei->numero_lei }} {{ $projetoLei->titulo }}
                 </h3>
             </div>
@@ -53,7 +54,7 @@
                         @endswitch
                             
                         <tr>
-                            <td>{{ $usuario->name  }}</td>
+                            <td class="text-uppercase">{{ $usuario->name  }}</td>
                             <td>
                                 <span class="badge {{ $bgColor }}"> {{ $voto }}</span>
                             </td>
@@ -72,27 +73,12 @@
                   <th class='col-md-2'>Quantidade</th>
                 </tr>
                 
-                <tr>
-                    <td>Sim</td>
-                    <td>{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count() }}</td>
-                </tr>
-                <tr>
-                    <td>Não</td>
-                    <td>{{ $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count() }}</td>
-                </tr>
-                <tr >
-                    <td>Abstençõe</td>
-                    <td>{{$projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count()}}</td>
-                </tr>
-                <tr>
-                    <td>Total</td>
-                    <td>{{ $projetoLei->getPresencas()->count() }}</td>
-                </tr>
-
-                <tr>
-                    <td>Quorum</td>
-                    <td>{{ $projetoLei->getQuorum()->count() }}</td>
-                </tr>
+                @foreach ($totais as $total)
+                    <tr>
+                        <td>{{ $total['texto']}}</td>
+                        <td>{{ $total['total'] }}</td>
+                    </tr>
+                @endforeach
                 
                 </tbody>
               </table>
