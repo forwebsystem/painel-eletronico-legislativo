@@ -17,6 +17,7 @@ class CreateUsersTable extends Migration
             $table->increments('id');
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('perfil');
             $table->timestamp('email_verified_at')->nullable();
             $table->char('tipo_usuario');
             $table->string('password');

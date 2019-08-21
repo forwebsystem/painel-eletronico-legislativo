@@ -62,7 +62,7 @@ abstract class AController extends  BaseController
         return response()->json(['suggestions' => $data]);
     }
 
-    public function storeRepositoty(Request $request)
+    public function storeRepositoty(Request $request, &$entity=null)
     {
 
         try {

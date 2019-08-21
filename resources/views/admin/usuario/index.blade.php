@@ -38,7 +38,13 @@
                     <tbody>
                     @foreach($entities as $entity)
                         <tr>
-                            <td>{{ $entity->name }}</td>
+                            <td>
+                                @if ($entity->perfil)
+                                    <img src="{{ Storage::url($entity->perfil) }}" title="{{$entity->name}}">
+                                @endif
+
+                                {{ $entity->name }}
+                            </td>
                             <td>{{ $entity->email }}</td>
                             <td>{{ \Votacao\Enum\TipoUsuario::getValue($entity->tipo_usuario) }}</td>
                             <td>

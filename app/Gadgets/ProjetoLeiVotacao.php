@@ -39,7 +39,7 @@ class ProjetoLeiVotacao extends AGadgets
 
     public function getColumas()
     {
-        return 12;
+        return 6;
     }
 
     public function getTempoRecarregar()

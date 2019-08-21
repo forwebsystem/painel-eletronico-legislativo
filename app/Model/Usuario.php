@@ -19,6 +19,7 @@ class Usuario extends AModel
         'name',
         'email',
         'password',
+        'perfil',
         'tipo_usuario',
     ];
 

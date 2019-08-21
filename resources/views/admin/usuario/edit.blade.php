@@ -28,7 +28,7 @@
             
             @include('errors._check')
 
-            {{ Form::model($entity, ['route' => ['admin.usuario.update', $entity->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'put']) }}
+            {{ Form::model($entity, ['route' => ['admin.usuario.update', $entity->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'put', 'enctype' => 'multipart/form-data']) }}
 
             @include('admin.usuario._form')
 

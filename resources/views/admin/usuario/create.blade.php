@@ -29,7 +29,7 @@
 
             @include('errors._check')
 
-            {{ Form::open(['route' => 'admin.usuario.store', 'class' => 'form-horizontal form-label-left']) }}
+            {{ Form::open(['route' => 'admin.usuario.store', 'class' => 'form-horizontal form-label-left', 'enctype' => 'multipart/form-data']) }}
 
             @include('admin.usuario._form')
 

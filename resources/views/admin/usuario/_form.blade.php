@@ -22,4 +22,13 @@
     </div>
     
 </div>
-    
+<div class="form-group">
+
+    <div class="col-md-4">
+        {{ Form::hidden('id') }}
+        {{ Form::label('foto', 'Perfil') }}
+        {{ Form::input('file','foto', null, ['class' => 'form-control', 'accept' => 'image/*'
+        ]) }}
+    </div>
+
+</div>

@@ -18,9 +18,6 @@ class FiltroPorUsuario implements FilterInterface
         \Votacao\Enum\TipoUsuario::GESTOR => [
             'principal',
             'projetosDeLeis',
-            'partidos',
-            'acesso',
-            'usuario'
         ]
     ];
 
