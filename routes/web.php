@@ -25,6 +25,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
 
     Route::resource('usuario', 'UsuarioController');
     Route::resource('projetolei', 'ProjetoLeiController');
+    Route::resource('partido', 'PartidoController');
     
     Route::get('usuario/altera-senha/{usuario}', ['as' => 'usuario.alterarSenha', 'uses' => 'UsuarioController@novaSenha']);
     Route::post('usuario/atualizar-senha/{usuario}', ['as' => 'usuario.atualizarSenha', 'uses' => 'UsuarioController@atualizarSenha']);

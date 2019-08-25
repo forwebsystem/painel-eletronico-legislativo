@@ -14,6 +14,16 @@
 
 </div>
 
+
+<div class="form-group">
+    
+        <div class="col-md-4">
+            {{ Form::label('partido_id', 'Tipo de usuario') }}
+            {{ Form::select('partido_id', $partidos, null, ['class' => 'form-control']) }}
+        </div>
+        
+    </div>
+
 <div class="form-group">
     
     <div class="col-md-4">

@@ -66,6 +66,7 @@ class ProjetoLei extends AModel
     public function getQuorum()
     {
         $query = $this->join('users', 'projeto_leis.data_votacao', '>=', 'users.created_at');
+        $query->join('partidos', 'users.partido_id', 'partidos.id');
         $query->leftJoin('projeto_lei_votacoes', function ($query) {
 
             $query->where('projeto_lei_votacoes.projeto_lei_id', \DB::raw('`projeto_leis`.`id`'));

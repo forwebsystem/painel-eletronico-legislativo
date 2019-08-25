@@ -125,7 +125,7 @@ return [
 
         [
             'text' => 'Partidos',
-            'url'  => 'admin/settings',
+            'route'  => 'admin.partido.index',
             'icon' => 'bank',
             'name' => 'partidos',
         ],

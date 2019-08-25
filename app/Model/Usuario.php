@@ -21,6 +21,7 @@ class Usuario extends AModel
         'password',
         'perfil',
         'tipo_usuario',
+        'partido_id'
     ];
 
     protected $hidden = [
@@ -34,6 +35,12 @@ class Usuario extends AModel
     {
         return [
         ];
+    }
+
+
+    public function partido()
+    {
+        return $this->belongsTo(Partido::class);
     }
 
 }

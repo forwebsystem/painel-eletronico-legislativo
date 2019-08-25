@@ -50,7 +50,7 @@
                             <h5 style='font-size: {{
                                 \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
                             }}' class="description-header">
-                            {{ $usuario->name  }}
+                                {{ $usuario->name  }} - {{ $usuario->sigla  }} 
                             </h5>
                         </div>
                     </div>

@@ -25,12 +25,23 @@ class UsuarioController extends AController
     {
         try {
             $entity = $this->repository->find($id);
+            $partidos = app(\Votacao\Repositories\PartidoRepository::class)->pluck('sigla', 'id');
 
-            return view("{$this->route}.edit", compact('entity'));
+            return view("{$this->route}.edit", compact('entity', 'partidos'));
 
         } catch (\Exception $exception) {
             return redirect()->route("{$this->route}.index");
         }
+    }
+
+    public function create()
+    {
+        $classEntity = $this->repository->model();
+        $entity = new $classEntity();
+        $partidos = app(\Votacao\Repositories\PartidoRepository::class)->pluck('sigla', 'id');
+
+
+        return view("{$this->route}.create", compact('entity', 'partidos'));
     }
 
     public function perfil()

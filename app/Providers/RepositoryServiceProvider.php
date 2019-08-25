@@ -9,6 +9,7 @@ use Votacao\Repositories\UsuarioRepository;
 use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
 use Votacao\Repositories\ProjetoLeiVotacaoRepository;
+use Votacao\Repositories\PartidoRepository;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -27,7 +28,8 @@ class RepositoryServiceProvider extends ServiceProvider
             UsuarioRepository::class,
             ProjetoLeiRepository::class,
             ProjetoLeiPresencaRepository::class,
-            ProjetoLeiVotacaoRepository::class
+            ProjetoLeiVotacaoRepository::class,
+            PartidoRepository::class
         ];
 
         foreach ($repositories as $repository):
