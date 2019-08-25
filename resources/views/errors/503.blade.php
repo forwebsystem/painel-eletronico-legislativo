@@ -1,47 +1,24 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Be right back.</title>
+@extends('adminlte::clear')
+@section('title', 'Opa! Algo deu errado.')
 
-        <link href="https://fonts.googleapis.com/css?family=Lato:100" rel="stylesheet" type="text/css">
+@section('content')
+<div class='lockscreen-wrapper' style="max-width:none;">
+    
+    <div class="error-page">
 
-        <style>
-            html, body {
-                height: 100%;
-            }
+        <div class="error-content">
+            <h3><i class="fa fa-warning text-red"></i> Opa! Algo deu errado.</h3>
 
-            body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                color: #B0BEC5;
-                display: table;
-                font-weight: 100;
-                font-family: 'Lato', sans-serif;
-            }
+            <p>
+                Vamos trabalhar para consertar isso imediatamente.
+                
+            </p>
 
-            .container {
-                text-align: center;
-                display: table-cell;
-                vertical-align: middle;
-            }
-
-            .content {
-                text-align: center;
-                display: inline-block;
-            }
-
-            .title {
-                font-size: 72px;
-                margin-bottom: 40px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <div class="content">
-                <div class="title">Be right back.</div>
-            </div>
+            <button type="button" name="voltar" class="btn btn-danger btn-flat">
+                <i class="fa fa-home"></i>
+            </button>
+            Enquanto isso, você pode <a href="{{ route('home') }}">retornar ao painel</a>
         </div>
-    </body>
-</html>
+    </div>
+</div>
+@stop
