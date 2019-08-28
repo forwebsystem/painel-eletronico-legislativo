@@ -128,6 +128,7 @@ return [
             'route'  => 'admin.partido.index',
             'icon' => 'bank',
             'name' => 'partidos',
+            'can' => false
         ],
         [
             'text'    => 'Acesso',

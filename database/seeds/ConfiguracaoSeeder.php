@@ -24,21 +24,21 @@ class ConfiguracaoSeeder extends Seeder
                 'id' => '1',
                 'icone' => 'fa fa-gears',
                 'classe_fundo' => 'bg-blue',
-                'titulo' => 'Geral',
-                'descricao' => 'Configurações geral da aplicação',
+                'titulo' => 'Cadastrar plenário',
+                'descricao' => 'Configurações plenário',
             ], [
                 'id' => '2',
                 'icone' => 'fa fa-television',
                 'classe_fundo' => 'bg-blue',
-                'titulo' => 'Painel de resultado',
-                'descricao' => 'Configurações do painel de resultado',
+                'titulo' => 'Painel de votação',
+                'descricao' => 'Configurações do painel de votação',
             ], [
                 'id' => '3',
                 'icone' => 'fa fa-object-group',
                 'classe_fundo' => 'bg-blue',
-                'titulo' => 'Painel de votação',
-                'descricao' => 'Configurações do painel de votação',
-            ],
+                'titulo' => 'Painel de resultado',
+                'descricao' => 'Configurações do painel de resultado',
+            ]
 
         ];
 

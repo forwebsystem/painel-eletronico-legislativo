@@ -20,6 +20,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::ADMINISTRADOR,
                 'perfil' => 'perfils/1.png',
                 'password' => bcrypt('147258'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'regis',
                 'name' => 'Regis',
@@ -27,6 +29,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::GESTOR,
                 'perfil' => 'perfils/2.png',
                 'password' => bcrypt('369258'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Almeida',
                 'name' => 'Almeida Ferreira Da Silva',
@@ -34,6 +38,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/3.jpeg',
                 'password' => bcrypt('alm0315'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Andre',
                 'name' => 'André Fortaleza',
@@ -41,6 +47,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/4.jpeg',
                 'password' => bcrypt('and0415'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Aldivo',
                 'name' => 'Aldivo Araújo',
@@ -48,6 +56,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/5.jpeg',
                 'password' => bcrypt('ald0515'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Arnaldo',
                 'name' => 'Arnaldo Leite Souza',
@@ -55,6 +65,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/6.jpeg',
                 'password' => bcrypt('arn0615'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Ataides',
                 'name' => 'Ataídes Teixeira De Souza',
@@ -62,6 +74,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/7.jpeg',
                 'password' => bcrypt('ata0715'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Ubiraci',
                 'name' => 'Ubiraci Silva Santos',
@@ -69,6 +83,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/8.jpeg',
                 'password' => bcrypt('ubi0815'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Edilson',
                 'name' => 'Edilson Ferreira da Silva',
@@ -76,6 +92,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/9.jpeg',
                 'password' => bcrypt('edi0915'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Edson',
                 'name' => 'Edson de Sousa Carvalho Filho',
@@ -83,6 +101,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/10.jpeg',
                 'password' => bcrypt('eds1015'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Elias',
                 'name' => 'Elias Junior',
@@ -90,6 +110,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/11.jpeg',
                 'password' => bcrypt('eli1115'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Erivelton',
                 'name' => 'Erivelton Passos Silva',
@@ -97,6 +119,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/12.jpeg',
                 'password' => bcrypt('eri1215'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Fabio',
                 'name' => 'Fábio Rosa Florentino',
@@ -104,6 +128,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/13.jpeg',
                 'password' => bcrypt('fab1315'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Gilson',
                 'name' => 'Gilson Rodrigues da Mata',
@@ -111,6 +137,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/14.jpeg',
                 'password' => bcrypt('gil1415'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Gleison',
                 'name' => 'Gleison de Oliveira Flávio',
@@ -118,6 +146,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/15.jpeg',
                 'password' => bcrypt('gle1515'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Hilario',
                 'name' => 'Hilário Silva Giacomet',
@@ -125,6 +155,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/16.jpeg',
                 'password' => bcrypt('hil1615'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Isaac',
                 'name' => 'Isaac Afonso Martins',
@@ -132,6 +164,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/17.jpeg',
                 'password' => bcrypt('isa1715'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Leandro',
                 'name' => 'Leandro Junior Maurilho da Silva',
@@ -139,6 +173,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/18.jpeg',
                 'password' => bcrypt('lea1815'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Lelis',
                 'name' => 'Lelis Pereira Rodrigues',
@@ -146,6 +182,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/19.jpeg',
                 'password' => bcrypt('lel1915'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Velomar',
                 'name' => 'Velomar Vieira de Souza',
@@ -153,6 +191,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/20.jpeg',
                 'password' => bcrypt('vel2015'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Helvecino',
                 'name' => 'Helvecino Moura',
@@ -160,6 +200,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/21.jpeg',
                 'password' => bcrypt('hel2115'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Manoel',
                 'name' => 'Manoel Nascimento Macedo',
@@ -167,6 +209,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/22.jpeg',
                 'password' => bcrypt('man2215'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Claudio',
                 'name' => 'Claúdio José Pires do Nascimento',
@@ -174,6 +218,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/23.jpeg',
                 'password' => bcrypt('cla2315'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Joao',
                 'name' => 'João de Lima Santana',
@@ -181,6 +227,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/24.jpeg',
                 'password' => bcrypt('joa2415'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Rosildo',
                 'name' => 'Rosildo Manoel da Silva',
@@ -188,6 +236,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/25.jpeg',
                 'password' => bcrypt('ros2515'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Vilmar',
                 'name' => 'Vilmar Mariano',
@@ -195,6 +245,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/26.jpeg',
                 'password' => bcrypt('vil2615'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ], [
                 'email' => 'Willian',
                 'name' => 'Willian Rodrigues Figueiredo',
@@ -202,6 +254,8 @@ class VereadoresAparecidaSeeder extends Seeder
                 'tipo_usuario' => \Votacao\Enum\TipoUsuario::PARLAMENTAR,
                 'perfil' => 'perfils/27.jpeg',
                 'password' => bcrypt('wil2715'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ],
         ];
 

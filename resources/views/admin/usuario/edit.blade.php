@@ -34,7 +34,7 @@
 
             <div class="form-group pull-right">
                 <div class="col-md-1">
-                    {{ Form::button('<span class="fa fa-save"></span> Editar', array('class'=>'btn btn-success', 'type'=>'submit')) }}
+                    {{ Form::button('<span class="fa fa-save"></span> Salvar', array('class'=>'btn btn-success', 'type'=>'submit')) }}
                 </div>
             </div>
 
