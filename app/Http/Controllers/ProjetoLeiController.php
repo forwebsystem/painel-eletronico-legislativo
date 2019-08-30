@@ -208,7 +208,7 @@ class ProjetoLeiController extends AController
             ], 
         ];
 
-        // return view("{$this->route}.relatorio", compact('projetoLei', 'totais'));
+        return view("{$this->route}.relatorio", compact('projetoLei', 'totais'));
 
         $data = [
             'projetoLei' => $projetoLei,
