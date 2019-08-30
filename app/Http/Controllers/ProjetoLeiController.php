@@ -154,7 +154,7 @@ class ProjetoLeiController extends AController
                 'columas' => '4'
             ], [
                 'texto' => 'Quorum',
-                'total' => $projetoLei->getQuorum()->count(),
+                'total' => $projetoLei->getPresencas()->count(),
                 'classe' => 'bg-gray',
                 'columas' => '12'
             ], 
@@ -204,7 +204,7 @@ class ProjetoLeiController extends AController
                 'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
             ], [
                 'texto' => 'Quorum',
-                'total' => $projetoLei->getQuorum()->count(),
+                'total' => $projetoLei->getPresencas()->count(),
             ], 
         ];
 
