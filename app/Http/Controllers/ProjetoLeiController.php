@@ -148,20 +148,15 @@ class ProjetoLeiController extends AController
                 'classe' => 'bg-red',
                 'columas' => '4'
             ], [
-                'texto' => 'Total',
-                'total' => $projetoLei->getPresencas()->count(),
-                'classe' => 'bg-blue',
-                'columas' => '4'
-            ], [
                 'texto' => 'Abstenção',
                 'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
                 'classe' => 'bg-yellow',
-                'columas' => '6'
+                'columas' => '4'
             ], [
                 'texto' => 'Quorum',
                 'total' => $projetoLei->getQuorum()->count(),
                 'classe' => 'bg-gray',
-                'columas' => '6'
+                'columas' => '12'
             ], 
         ];
 
@@ -205,9 +200,6 @@ class ProjetoLeiController extends AController
                 'texto' => 'Não',
                 'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count(),
             ], [
-                'texto' => 'Total',
-                'total' => $projetoLei->getPresencas()->count(),
-            ], [
                 'texto' => 'Abstenção',
                 'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
             ], [
@@ -216,7 +208,7 @@ class ProjetoLeiController extends AController
             ], 
         ];
 
-        return view("{$this->route}.relatorio", compact('projetoLei', 'totais'));
+        // return view("{$this->route}.relatorio", compact('projetoLei', 'totais'));
 
         $data = [
             'projetoLei' => $projetoLei,
