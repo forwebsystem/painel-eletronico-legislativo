@@ -38,6 +38,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
     Route::get('configuracao/configurar/{idAba}', ['as' => 'configuracao.configurar', 'uses' => 'ConfiguracaoController@configurar']);
     Route::post('configuracao/salvar', ['as' => 'configuracao.salvar', 'uses' => 'ConfiguracaoController@salvar']);
 
+    Route::get('projetolei/{projetoLei}/destroy', ['as' => 'projetolei.destroy', 'uses' => 'ProjetoLeiController@destroy']);
     Route::get('projetolei/{projetoLei}/registrar-presenca', ['as' => 'projetolei.registrarPresenaca', 'uses' => 'ProjetoLeiController@registrarPresenca']);
 
     Route::post('projetoLei/{idProjetoLei}/votar', ['as' => 'projetolei.votar', 'uses' => 'ProjetoLeiController@votar']);

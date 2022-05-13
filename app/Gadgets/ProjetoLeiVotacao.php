@@ -44,6 +44,7 @@ class ProjetoLeiVotacao extends AGadgets
 
     public function getTempoRecarregar()
     {
+        return 2;
         return is_null($this->projetosEmVotacao) ? 2 : 0;
     }
 

@@ -7,6 +7,7 @@ use Prettus\Repository\Criteria\RequestCriteria;
 use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Model\ProjetoLei;
 use Votacao\Validators\ProjetoLeiValidator;
+use Votacao\Criteria\ProjetoExcluidoCriteria;
 
 /**
  * Class ProjetoLeiRepositoryEloquent.
@@ -33,6 +34,7 @@ class ProjetoLeiRepositoryEloquent extends BaseRepository implements ProjetoLeiR
     public function boot()
     {
         $this->pushCriteria(app(RequestCriteria::class));
+        $this->pushCriteria(app(ProjetoExcluidoCriteria::class));
     }
     
 }

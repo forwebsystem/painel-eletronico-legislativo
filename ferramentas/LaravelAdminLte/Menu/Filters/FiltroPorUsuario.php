@@ -2,6 +2,7 @@
 
 namespace Ferramentas\LaravelAdminLte\Menu\Filters;
 
+use Exception;
 use JeroenNoten\LaravelAdminLte\Menu\Filters\FilterInterface;
 use JeroenNoten\LaravelAdminLte\Menu\Builder;
 use JeroenNoten\LaravelAdminLte\Menu\ActiveChecker;
@@ -28,14 +29,17 @@ class FiltroPorUsuario implements FilterInterface
 
     public function transform($item, Builder $builder)
     {
-        if( \Auth::user()->tipo_usuario == \Votacao\Enum\TipoUsuario::ADMINISTRADOR ){
-            return $item;
-        }
+        try { 
+            if( \Auth::user()->tipo_usuario == \Votacao\Enum\TipoUsuario::ADMINISTRADOR ){
+                return $item;
+            }
 
-        if(in_array($item['name'], $this->usuarios[\Auth::user()->tipo_usuario])){
-            return $item;
+            if(in_array($item['name'], $this->usuarios[\Auth::user()->tipo_usuario])){
+                return $item;
+            }
+        } catch (Exception $e){
+            return false;
         }
-
         // Verificar qual o tipo de usuario que será carregadao
         return false;
     }

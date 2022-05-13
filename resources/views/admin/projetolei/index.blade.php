@@ -83,6 +83,7 @@
                                 @break
 
                                 @endswitch
+                                {!! Html::decode( link_to_route('admin.projetolei.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                             </td>
                         </tr>

@@ -218,4 +218,21 @@ class ProjetoLeiController extends AController
         $pdf = \PDF::loadView("{$this->route}.relatorio", $data);
         return $pdf->download('relatorio_votacao.pdf');
     }
+
+    public function destroy($idProjetoLei)
+    {
+        $projetoLei = ProjetoLei::find($idProjetoLei);
+        $projetoLei->status = \Votacao\Enum\StatusProjeto::EXCLUIDO;
+        $projetoLei->save();
+
+        if ($this->isJson()) {
+
+            return response()->json([
+                'valid' => true,
+                'message' => 'Registro deletado com sucesso.',
+            ]);
+        }
+
+        return redirect()->back()->with('message', 'Registro deletado.');
+    }
 }
