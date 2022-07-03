@@ -71,6 +71,7 @@
                                 @case( \Votacao\Enum\StatusProjeto::EM_VOTACAO  )
                                     {!! Html::decode( link_to_route('admin.projetolei.painelVotacao', '<i class="fa fa-television"></i> <span class="hidden-xs">Painel de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelVotacao']) ) !!}
 
+                                    {!! Html::decode( link_to_route('admin.projetolei.painelTotalQuorum', '<i class="fa fa-object-group"></i> <span class="hidden-xs">Painel de total Quorum</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelTotalQuorum']) ) !!}
                                     {!! Html::decode( link_to_route('admin.projetolei.painelTotal', '<i class="fa fa-object-group"></i> <span class="hidden-xs">Painel de total</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelTotal']) ) !!}
                                 
                                 @break

@@ -127,7 +127,7 @@ class ProjetoLeiController extends AController
         return view("{$this->route}.painel-votacao", compact('projetoLei'));
     }
 
-    public function painelTotal(ProjetoLei $projetoLei)
+    public function painelTotalQuorum(ProjetoLei $projetoLei)
     {
         if ($projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
             return redirect()
@@ -149,12 +149,52 @@ class ProjetoLeiController extends AController
                 'columas' => '4'
             ], [
                 'texto' => 'Abstenção',
-                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
+                'total' => $projetoLei->getAbstencao()->count(),
                 'classe' => 'bg-yellow',
                 'columas' => '4'
             ], [
                 'texto' => 'Quorum',
                 'total' => $projetoLei->getPresencas()->count(),
+                'classe' => 'bg-gray',
+                'columas' => '12'
+            ], 
+        ];
+
+        return view("{$this->route}.painel-total", compact('projetoLei', 'totais'));
+    }
+
+    public function painelTotal(ProjetoLei $projetoLei)
+    {
+        if ($projetoLei->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
+            return redirect()
+                ->route('home')
+                ->withErrors(['Só e possível acessar informações de projeto em votação'])
+                ->withInput();
+        }
+
+        $totalSim = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count();
+        $totalNao = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count();
+        $totalAbstencao = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count();
+
+        $totais = [
+            [
+                'texto' => 'SIM',
+                'total' => $totalSim,
+                'classe' => 'bg-green',
+                'columas' => '4'
+            ], [
+                'texto' => 'NÃO',
+                'total' => $totalNao,
+                'classe' => 'bg-red',
+                'columas' => '4'
+            ], [
+                'texto' => 'Abstenção',
+                'total' => $totalAbstencao,
+                'classe' => 'bg-yellow',
+                'columas' => '4'
+            ], [
+                'texto' => 'Quorum',
+                'total' => ($totalSim+$totalNao+$totalAbstencao),
                 'classe' => 'bg-gray',
                 'columas' => '12'
             ], 
