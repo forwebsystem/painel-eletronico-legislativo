@@ -25,6 +25,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
 
     Route::resource('usuario', 'UsuarioController');
     Route::resource('projetolei', 'ProjetoLeiController');
+    Route::resource('plenarioSessao', 'PlenarioSessaoController');
     Route::resource('partido', 'PartidoController');
     
     Route::get('usuario/altera-senha/{usuario}', ['as' => 'usuario.alterarSenha', 'uses' => 'UsuarioController@novaSenha']);
@@ -52,4 +53,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
 
 
     Route::get('projetoLei/{projetoLei}/relatorio', ['as' => 'projetolei.relatorio', 'uses' => 'ProjetoLeiController@relatorio']);
+
+    Route::get('plenarioSessao/{plenarioSessao}/destroy', ['as' => 'plenarioSessao.destroy', 'uses' => 'PlenarioSessaoController@destroy']);
+    Route::get('plenarioSessao/{plenarioSessao}/registrar-presenca', ['as' => 'plenarioSessao.registrarPresenaca', 'uses' => 'PlenarioSessaoController@registrarPresenca']);
+    Route::get('plenarioSessao/{plenarioSessao}/avanca-projeto/{novoStatus}', ['as' => 'plenarioSessao.avancaProjeto', 'uses' => 'PlenarioSessaoController@atualizarStatusProjeto']);
+    Route::get('plenarioSessao/{plenarioSessao}/relatorio', ['as' => 'plenarioSessao.relatorio', 'uses' => 'PlenarioSessaoController@relatorio']);
+
 });

@@ -10,6 +10,7 @@ use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
 use Votacao\Repositories\ProjetoLeiVotacaoRepository;
 use Votacao\Repositories\PartidoRepository;
+use Votacao\Repositories\PlenarioSessaoRepository;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -27,6 +28,7 @@ class RepositoryServiceProvider extends ServiceProvider
             ConfiguracaoAbaRepository::class,
             UsuarioRepository::class,
             ProjetoLeiRepository::class,
+            PlenarioSessaoRepository::class,
             ProjetoLeiPresencaRepository::class,
             ProjetoLeiVotacaoRepository::class,
             PartidoRepository::class

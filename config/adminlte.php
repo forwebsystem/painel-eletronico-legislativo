@@ -121,6 +121,12 @@ return [
             'icon' => 'balance-scale',
             'name' => 'projetosDeLeis'
         ],
+        [
+            'text' => 'Plenário Sessão',
+            'route'  => 'admin.plenarioSessao.index',
+            'icon' => 'balance-scale',
+            'name' => 'plenarioSessao'
+        ],
         'CONFIGURAÇÃO',
 
         [
