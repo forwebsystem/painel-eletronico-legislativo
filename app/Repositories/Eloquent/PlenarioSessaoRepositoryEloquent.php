@@ -2,8 +2,9 @@
 
 namespace Votacao\Repositories\Eloquent;
 
-use Prettus\Repository\Eloquent\BaseRepository;
+use Ferramentas\Repositories\Eloquent\ABaseRepository;
 use Prettus\Repository\Criteria\RequestCriteria;
+use Votacao\Enum\StatusProjeto;
 use Votacao\Repositories\PlenarioSessaoRepository;
 use Votacao\Model\PlenarioSessao;
 use Votacao\Validators\PlenarioSessaoValidator;
@@ -13,7 +14,7 @@ use Votacao\Validators\PlenarioSessaoValidator;
  *
  * @package namespace Votacao\Repositories\Eloquent;
  */
-class PlenarioSessaoRepositoryEloquent extends BaseRepository implements PlenarioSessaoRepository
+class PlenarioSessaoRepositoryEloquent extends ABaseRepository implements PlenarioSessaoRepository
 {
     /**
      * Specify Model class name
@@ -25,7 +26,14 @@ class PlenarioSessaoRepositoryEloquent extends BaseRepository implements Plenari
         return PlenarioSessao::class;
     }
 
-    
+    public function getPlenarioSessaoEmVotacao()
+    {
+        return $this
+            ->makeModel()
+            ->where("status", StatusProjeto::EM_VOTACAO)
+            ->orderBy("data_inicio", "DESC")
+            ->first();
+    }
 
     /**
      * Boot up the repository, pushing criteria
@@ -34,5 +42,4 @@ class PlenarioSessaoRepositoryEloquent extends BaseRepository implements Plenari
     {
         $this->pushCriteria(app(RequestCriteria::class));
     }
-    
 }

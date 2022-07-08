@@ -6,7 +6,7 @@ use Ferramentas\Http\Controllers\AController;
 use Votacao\Http\Requests\PlenarioSessaoRequest;
 use Votacao\Model\PlenarioSessao;
 use Votacao\Repositories\PlenarioSessaoRepository;
-use Votacao\Repositories\PlenarioSessaoPresencaRepository;
+use Votacao\Repositories\SessaoPresencaRepository;
 
 class PlenarioSessaoController extends AController
 {
@@ -43,12 +43,12 @@ class PlenarioSessaoController extends AController
         return parent::updateRepository($request, $id);
     }
 
-    /* public function registrarPresenca(PlenarioSessao $plenarioSessao, PlenarioSessaoPresencaRepository $plenarioSessaoPresencaRepository)
+    public function registrarPresenca(PlenarioSessao $plenarioSessao, SessaoPresencaRepository $sessaoPresencaRepository)
     {
 
-        $presencaRegistrada = $plenarioSessaoPresencaRepository
+        $presencaRegistrada = $sessaoPresencaRepository
             ->findWhere([
-                'projeto_lei_id' => $plenarioSessao->id,
+                'plenario_sessao_id' => $plenarioSessao->id,
                 'usuario_id' => \Auth::user()->id,
             ])
             ->first();
@@ -62,13 +62,13 @@ class PlenarioSessaoController extends AController
         }
 
         $dados = [
-            'projeto_lei_id' => $plenarioSessao->id,
+            'plenario_sessao_id' => $plenarioSessao->id,
             'usuario_id' => \Auth::user()->id,
             'ip_address' => \OwenIt\Auditing\Resolvers\IpAddressResolver::resolve(),
             'user_agent' => \OwenIt\Auditing\Resolvers\UserAgentResolver::resolve(),
         ];
 
-        $plenarioSessaoPresenca = $plenarioSessaoPresencaRepository->create($dados);
+        $plenarioSessaoPresenca = $sessaoPresencaRepository->create($dados);
 
         return response()->json([
             'valid' => true,
@@ -77,6 +77,7 @@ class PlenarioSessaoController extends AController
         ]);
     }
 
+    /*
     public function painelVotacao(PlenarioSessao $plenarioSessao)
     {
         if ($plenarioSessao->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {

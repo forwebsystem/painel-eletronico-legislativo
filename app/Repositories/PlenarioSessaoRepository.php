@@ -11,5 +11,5 @@ use Prettus\Repository\Contracts\RepositoryInterface;
  */
 interface PlenarioSessaoRepository extends RepositoryInterface
 {
-    //
+    public function getPlenarioSessaoEmVotacao();
 }
