@@ -20,7 +20,7 @@
                     Listando de Sessões de plenário
                 </h3>
 
-                @include('admin.plenarioSessao._action', [])
+                @include('admin.plenario-sessao._action', [])
             
             </div>
 
@@ -56,21 +56,21 @@
                             </td>
                             <td>
                                 @if( $entity->status == \Votacao\Enum\StatusProjeto::AGUARDANDO)
-                                    {!! Html::decode( link_to_route('admin.plenarioSessao.avancaProjeto', '<i class="fa fa-legal"></i> <span class="hidden-xs">Iniciar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::EM_VOTACAO], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.plenario-sessao.avancaProjeto', '<i class="fa fa-legal"></i> <span class="hidden-xs">Iniciar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::EM_VOTACAO], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 @elseif( $entity->status == \Votacao\Enum\StatusProjeto::EM_VOTACAO  )
-                                    {!! Html::decode( link_to_route('admin.plenarioSessao.avancaProjeto', '<i class="fa fa-times"></i> <span class="hidden-xs">Finalizar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::FINALIZADO], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.plenario-sessao.avancaProjeto', '<i class="fa fa-times"></i> <span class="hidden-xs">Finalizar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::FINALIZADO], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 @endif
                             </td>
 
                             <td>
 
-                                {!! Html::decode( link_to_route('admin.plenarioSessao.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                {!! Html::decode( link_to_route('admin.plenario-sessao.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                                 @if( $entity->status == \Votacao\Enum\StatusProjeto::FINALIZADO  )
-                                    {!! Html::decode( link_to_route('admin.plenarioSessao.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.plenario-sessao.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 @endif
 
-                                {!! Html::decode( link_to_route('admin.plenarioSessao.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                {!! Html::decode( link_to_route('admin.plenario-sessao.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                             </td>
                         </tr>

@@ -34,7 +34,7 @@
     </div>
 
     @if( is_null($presencaRegistrada) )
-        {{ Form::model($plenariaSessao, ['route' => ['admin.plenarioSessao.registrarPresenaca', $plenariaSessao->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'post']) }}
+        {{ Form::model($plenariaSessao, ['route' => ['admin.plenario-sessao.registrarPresenaca', $plenariaSessao->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'post']) }}
             <div class="box-footer">
                 <div class="row">
                     

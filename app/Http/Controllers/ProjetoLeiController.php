@@ -19,7 +19,7 @@ class ProjetoLeiController extends AController
     public function __construct(ProjetoLeiRepository $repository)
     {
         $this->repository = $repository;
-        $this->route = 'admin.projetolei';
+        $this->route = 'admin.projeto-lei';
     }
 
     public function edit($id)

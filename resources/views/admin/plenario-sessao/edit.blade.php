@@ -20,16 +20,16 @@
                 <div class="box-title">
                     Sessões de plenário - <b>{{ $entity->titulo }}</b>
                 </div>
-                @include('admin.plenarioSessao._action', ['id' => $entity->id])
+                @include('admin.plenario-sessao._action', ['id' => $entity->id])
 
             </div>
         
             
             @include('errors._check')
 
-            {{ Form::model($entity, ['route' => ['admin.plenarioSessao.update', $entity->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'put']) }}
+            {{ Form::model($entity, ['route' => ['admin.plenario-sessao.update', $entity->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'put']) }}
 
-            @include('admin.plenarioSessao._form')
+            @include('admin.plenario-sessao._form')
 
             <div class="form-group pull-right">
                 <div class="col-md-1">

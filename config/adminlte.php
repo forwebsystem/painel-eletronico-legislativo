@@ -117,13 +117,13 @@ return [
         'GERAL',
         [
             'text' => 'Projetos de Leis',
-            'route'  => 'admin.projetolei.index',
+            'route'  => 'admin.projeto-lei.index',
             'icon' => 'balance-scale',
             'name' => 'projetosDeLeis'
         ],
         [
             'text' => 'Plenário Sessão',
-            'route'  => 'admin.plenarioSessao.index',
+            'route'  => 'admin.plenario-sessao.index',
             'icon' => 'balance-scale',
             'name' => 'plenarioSessao'
         ],

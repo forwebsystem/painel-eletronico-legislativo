@@ -18,7 +18,7 @@ class PlenarioSessaoController extends AController
     public function __construct(PlenarioSessaoRepository $repository)
     {
         $this->repository = $repository;
-        $this->route = 'admin.plenarioSessao';
+        $this->route = 'admin.plenario-sessao';
     }
 
     public function edit($id)
@@ -120,28 +120,10 @@ class PlenarioSessaoController extends AController
 
     public function relatorio(PlenarioSessao $plenarioSessao)
     {
-
-        $totais = [
-            [
-                'texto' => 'Sim',
-                'total' => rand(1000,9999) # $plenarioSessao->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count(),
-            ], [
-                'texto' => 'Não',
-                'total' => rand(1000,9999) # $plenarioSessao->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count(),
-            ], [
-                'texto' => 'Abstenção',
-                'total' => rand(1000,9999) # $plenarioSessao->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
-            ], [
-                'texto' => 'Quorum',
-                'total' => rand(1000,9999) # $plenarioSessao->getPresencas()->count(),
-            ], 
-        ];
-
-        return view("{$this->route}.relatorio", compact('plenarioSessao', 'totais'));
+        return view("{$this->route}.relatorio", compact('plenarioSessao'));
 
         $data = [
-            'PlenarioSessao' => $plenarioSessao,
-            'totais' => $totais
+            'plenarioSessao' => $plenarioSessao,
         ];
 
         $pdf = \PDF::loadView("{$this->route}.relatorio", $data);

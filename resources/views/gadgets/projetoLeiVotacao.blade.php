@@ -34,7 +34,7 @@
     </div>
 
     @if( is_null($presencaRegistrada) )
-        {{ Form::model($projetosEmVotacao, ['route' => ['admin.projetolei.votar', $projetosEmVotacao->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'post']) }}
+        {{ Form::model($projetosEmVotacao, ['route' => ['admin.projeto-lei.votar', $projetosEmVotacao->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'post']) }}
             <div class="box-footer">
                 <div class="row">
                     <div class="col-md-4 col-xs-4 border-right text-center">

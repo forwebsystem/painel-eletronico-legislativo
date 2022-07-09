@@ -20,16 +20,16 @@
                 <div class="box-title">
                     Projeto de lei - <b>{{ $entity->titulo }}</b>
                 </div>
-                @include('admin.projetolei._action', ['id' => $entity->id])
+                @include('admin.projeto-lei._action', ['id' => $entity->id])
 
             </div>
         
             
             @include('errors._check')
 
-            {{ Form::model($entity, ['route' => ['admin.projetolei.update', $entity->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'put']) }}
+            {{ Form::model($entity, ['route' => ['admin.projeto-lei.update', $entity->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'put']) }}
 
-            @include('admin.projetolei._form')
+            @include('admin.projeto-lei._form')
 
             <div class="form-group pull-right">
                 <div class="col-md-1">
