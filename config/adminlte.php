@@ -127,6 +127,12 @@ return [
             'icon' => 'tasks',
             'name' => 'plenarioSessao'
         ],
+        [
+            'text' => 'Questão de ordem',
+            'route'  => 'admin.questao-ordem.index',
+            'icon' => 'clock',
+            'name' => 'questaoOrdem'
+        ],
         'CONFIGURAÇÃO',
 
         [

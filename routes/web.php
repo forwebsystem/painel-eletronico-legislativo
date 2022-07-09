@@ -26,6 +26,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
     Route::resource('usuario', 'UsuarioController');
     Route::resource('projeto-lei', 'ProjetoLeiController');
     Route::resource('plenario-sessao', 'PlenarioSessaoController');
+    Route::resource('questao-ordem', 'QuestaoOrdemController');
     Route::resource('partido', 'PartidoController');
     
     Route::get('usuario/altera-senha/{usuario}', ['as' => 'usuario.alterarSenha', 'uses' => 'UsuarioController@novaSenha']);
@@ -53,5 +54,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
     Route::get('plenario-sessao/{plenarioSessao}/avanca-projeto/{novoStatus}', ['as' => 'plenario-sessao.avancaProjeto', 'uses' => 'PlenarioSessaoController@atualizarStatusProjeto']);
     Route::get('plenario-sessao/{plenarioSessao}/relatorio', ['as' => 'plenario-sessao.relatorio', 'uses' => 'PlenarioSessaoController@relatorio']);
     Route::get('plenario-sessao/{plenarioSessao}/painel-total', ['as' => 'plenario-sessao.painel-total', 'uses' => 'PlenarioSessaoController@painelTotal']);
+
+    Route::get('questao-ordem/{questaoOrdem}/destroy', ['as' => 'questao-ordem.destroy', 'uses' => 'QuestaoOrdemController@destroy']);
+    Route::post('questao-ordem/{questaoOrdem}/registrar-presenca', ['as' => 'questao-ordem.registrarPresenaca', 'uses' => 'QuestaoOrdemController@registrarPresenca']);
+    Route::get('questao-ordem/{questaoOrdem}/avanca-projeto/{novoStatus}', ['as' => 'questao-ordem.avancaProjeto', 'uses' => 'QuestaoOrdemController@atualizarStatusProjeto']);
+    Route::get('questao-ordem/{questaoOrdem}/relatorio', ['as' => 'questao-ordem.relatorio', 'uses' => 'QuestaoOrdemController@relatorio']);
+    Route::get('questao-ordem/{questaoOrdem}/painel-total', ['as' => 'questao-ordem.painel-total', 'uses' => 'QuestaoOrdemController@painelTotal']);
 
 });

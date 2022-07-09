@@ -25,7 +25,7 @@ class PlenarioSessaoRequest extends FormRequest
     public function rules(Request $request)
     {
         $unique = $request->get('status') == \Votacao\Enum\StatusProjeto::EM_VOTACAO ? 
-                    "|unique:projeto_leis,status,{$request->get('id')}" : 
+                    "|unique:plenario_sessoes,status,{$request->get('id')}" : 
                     '';
 
         return [

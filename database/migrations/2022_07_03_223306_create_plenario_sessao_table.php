@@ -17,7 +17,7 @@ class CreatePlenarioSessaoTable extends Migration
             $table->increments('id');
             $table->string('titulo',250);
             $table->text('descricao');
-            $table->dateTime('data_inicio');
+            $table->dateTime('data_inicio')->nullable();
             $table->dateTime('data_fim')->nullable();
             $table->text('status',250);
             $table->timestamps();
