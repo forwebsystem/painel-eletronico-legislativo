@@ -77,18 +77,17 @@ class PlenarioSessaoController extends AController
         ]);
     }
 
-    /*
-    public function painelVotacao(PlenarioSessao $plenarioSessao)
+    public function painelTotal(PlenarioSessao $plenarioSessao)
     {
-        if ($plenarioSessao->status !== \Votacao\Enum\StatusProjeto::EM_VOTACAO) {
+        if ($plenarioSessao->status == \Votacao\Enum\StatusProjeto::EXCLUIDO) {
             return redirect()
                 ->route('home')
                 ->withErrors(['Só e possível acessar informações de projeto em votação'])
                 ->withInput();
         }
 
-        return view("{$this->route}.painel-votacao", compact('PlenarioSessao'));
-    } */
+        return view("{$this->route}.painel-total", compact('plenarioSessao'));
+    }
 
     public function atualizarStatusProjeto(PlenarioSessao $plenarioSessao, $status)
     {

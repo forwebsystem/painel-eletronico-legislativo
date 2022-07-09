@@ -124,7 +124,7 @@ return [
         [
             'text' => 'Plenário Sessão',
             'route'  => 'admin.plenario-sessao.index',
-            'icon' => 'balance-scale',
+            'icon' => 'tasks',
             'name' => 'plenarioSessao'
         ],
         'CONFIGURAÇÃO',

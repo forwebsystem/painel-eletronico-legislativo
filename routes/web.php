@@ -41,22 +41,17 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
 
     Route::get('projeto-lei/{projetoLei}/destroy', ['as' => 'projeto-lei.destroy', 'uses' => 'ProjetoLeiController@destroy']);
     Route::get('projeto-lei/{projetoLei}/registrar-presenca', ['as' => 'projeto-lei.registrarPresenaca', 'uses' => 'ProjetoLeiController@registrarPresenca']);
-
     Route::post('projeto-lei/{idProjetoLei}/votar', ['as' => 'projeto-lei.votar', 'uses' => 'ProjetoLeiController@votar']);
-
     Route::get('projeto-lei/{projetoLei}/painel-votacao', ['as' => 'projeto-lei.painelVotacao', 'uses' => 'ProjetoLeiController@painelVotacao']);
-
     Route::get('projeto-lei/{projetoLei}/painel-total-quorum', ['as' => 'projeto-lei.painelTotalQuorum', 'uses' => 'ProjetoLeiController@painelTotalQuorum']);
     Route::get('projeto-lei/{projetoLei}/painel-total', ['as' => 'projeto-lei.painelTotal', 'uses' => 'ProjetoLeiController@painelTotal']);
-
     Route::get('projeto-lei/{projetoLei}/avanca-projeto/{novoStatus}', ['as' => 'projeto-lei.avancaProjeto', 'uses' => 'ProjetoLeiController@atualizarStatusProjeto']);
-
-
     Route::get('projeto-lei/{projetoLei}/relatorio', ['as' => 'projeto-lei.relatorio', 'uses' => 'ProjetoLeiController@relatorio']);
 
     Route::get('plenario-sessao/{plenarioSessao}/destroy', ['as' => 'plenario-sessao.destroy', 'uses' => 'PlenarioSessaoController@destroy']);
     Route::post('plenario-sessao/{plenarioSessao}/registrar-presenca', ['as' => 'plenario-sessao.registrarPresenaca', 'uses' => 'PlenarioSessaoController@registrarPresenca']);
     Route::get('plenario-sessao/{plenarioSessao}/avanca-projeto/{novoStatus}', ['as' => 'plenario-sessao.avancaProjeto', 'uses' => 'PlenarioSessaoController@atualizarStatusProjeto']);
     Route::get('plenario-sessao/{plenarioSessao}/relatorio', ['as' => 'plenario-sessao.relatorio', 'uses' => 'PlenarioSessaoController@relatorio']);
+    Route::get('plenario-sessao/{plenarioSessao}/painel-total', ['as' => 'plenario-sessao.painel-total', 'uses' => 'PlenarioSessaoController@painelTotal']);
 
 });
