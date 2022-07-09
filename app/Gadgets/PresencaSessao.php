@@ -22,7 +22,7 @@ class PresencaSessao extends AGadgets
 
     public function ativo()
     {
-        return true;
+        return \Auth::user()->tipo_usuario == \Votacao\Enum\TipoUsuario::PARLAMENTAR;
     }
 
     public function ordem()
@@ -32,12 +32,12 @@ class PresencaSessao extends AGadgets
 
     public function getLinha()
     {
-        return 1;
+        return 2;
     }
 
     public function getColumas()
     {
-        return 6;
+        return 4;
     }
 
     public function getTempoRecarregar()

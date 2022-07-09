@@ -22,8 +22,8 @@
     
     <div class="widget-user-header bg-aqua-active">
         <h3 class="widget-user-username">
-         {{ $plenariaSessao->data_inicio->format('d/m/Y') . ' - ' .$plenariaSessao->titulo  }}
-         </h3>
+            {{ $plenariaSessao->data_inicio->format('d/m/Y') . ' - ' .$plenariaSessao->titulo  }}
+        </h3>
         <h5 class="widget-user-desc">
             @if( is_null($presencaRegistrada) )
                 {{ \Votacao\Enum\StatusProjeto::getValue( $plenariaSessao->status ) }}

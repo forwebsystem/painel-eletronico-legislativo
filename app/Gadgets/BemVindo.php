@@ -7,9 +7,6 @@ use Ferramentas\Gadgets\Abstrato\AGadgets;
 class BemVindo extends AGadgets
 {
 
-    private $projetosEmVotacao;
-    private $projetoLeiRN;
-
     public function __construct()
     {
     }
@@ -36,7 +33,7 @@ class BemVindo extends AGadgets
 
     public function getColumas()
     {
-        return 6;
+        return 12;
     }
 
     public function getTempoRecarregar()
