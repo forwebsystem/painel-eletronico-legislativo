@@ -49,7 +49,7 @@ class QuestaoOrdemController extends AController
     {
 
         $dados = [
-            'ordem' => OrdemPedido::max('ordem') + 1 ,
+            'ordem' => OrdemPedido::where('questao_ordem_id',$questaoOrdem->id)->max('ordem') + 1 ,
             'questao_ordem_id' => $questaoOrdem->id,
             'usuario_id' => \Auth::user()->id,
             'ip_address' => \OwenIt\Auditing\Resolvers\IpAddressResolver::resolve(),

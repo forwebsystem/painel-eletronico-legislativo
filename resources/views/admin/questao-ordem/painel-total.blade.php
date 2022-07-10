@@ -12,31 +12,30 @@
             <div class="box-header with-border">
                 <h3 class="box-title text-bold text-info text-uppercase ">
                   {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
-                    {{ $plenarioSessao->data_inicio->format('d/m/Y H:i:s') }} - {{ $plenarioSessao->titulo }}
+                    {{ $questaoOrdem->data_inicio->format('d/m/Y H:i:s') }} - {{ $questaoOrdem->titulo }}
                 </h3>
             </div>
-        <!-- /.box-header -->
-        <div class="box-body">
-            <div class="row">
+          <!-- /.box-header -->
+          <div class="box-body">
+              <div class="row">
 
-                <div class="col-sm-12" >
-                  <div class="description-block bg-green" >
-                    <h5 style='font-size: {{
-                      \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_fonte', '15px')
-                  }}' class="description-header">{{ $plenarioSessao->presencas()->count() }}</h5>
-                    <span style='font-size: {{
-                      \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_fonte', '15px')
-                  }}' class="description-text">SIM</span>
-                  </div>
-                  <!-- /.description-block -->
-                </div>
+                  @foreach($questaoOrdem->pedidos()->orderBy('ordem', 'asc')->get() as $pedido )
+                          
+                      <div class="col-md-6">
+                          <div class="description-block bg-primary text-left text-uppercase" style='padding: 5px 15px'>
+                              <h5 style='font-size: {{
+                                  \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
+                              }}' class="description-header">
+                                 {{ $pedido->ordem}}º - {{ $pedido->usuario->name  }} - {{ $pedido->usuario->sigla  }} 
+                              </h5>
+                          </div>
+                      </div>
 
-                <!-- /.col -->
+                      
+                  @endforeach
+
+                  
               </div>
-
-
-              <!-- /.row -->
-            </div>
           </div>
           <!-- /.widget-user -->
 
