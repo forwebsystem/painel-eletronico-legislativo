@@ -1,11 +1,11 @@
 
 @extends('adminlte::page')
 
-@section('title', 'Criando uma novo Projeto de Lei')
+@section('title', 'Criando uma nova Questão de Ordem')
 
 @section('content_header')
     <h1 class="box-title">
-        <i class="fa fa-balance-scale"></i> Criando uma novo Projeto de Lei
+        <i class="fa fa-balance-scale"></i> Criando uma novo Questão de Ordem
     </h1>
 
     
@@ -19,18 +19,18 @@
 
             <div class="box-header with-border">
                 <div class="box-title">
-                    Projeto de Lei
+                    Sessões de plenário
                 </div>
-                @include('admin.projetolei._action', [])
+                @include('admin.questao-ordem._action', [])
 
             </div>
             
 
             @include('errors._check')
 
-            {{ Form::open(['route' => 'admin.projetolei.store', 'class' => 'form-horizontal form-label-left']) }}
+            {{ Form::open(['route' => 'admin.questao-ordem.store', 'class' => 'form-horizontal form-label-left']) }}
 
-            @include('admin.projetolei._form')
+            @include('admin.questao-ordem._form')
 
             <div class="form-group pull-right">
                 <div class="col-md-1">

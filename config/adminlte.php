@@ -117,9 +117,21 @@ return [
         'GERAL',
         [
             'text' => 'Projetos de Leis',
-            'route'  => 'admin.projetolei.index',
+            'route'  => 'admin.projeto-lei.index',
             'icon' => 'balance-scale',
             'name' => 'projetosDeLeis'
+        ],
+        [
+            'text' => 'Plenário Sessão',
+            'route'  => 'admin.plenario-sessao.index',
+            'icon' => 'tasks',
+            'name' => 'plenarioSessao'
+        ],
+        [
+            'text' => 'Questão de ordem',
+            'route'  => 'admin.questao-ordem.index',
+            'icon' => 'clock',
+            'name' => 'questaoOrdem'
         ],
         'CONFIGURAÇÃO',
 

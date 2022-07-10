@@ -44,10 +44,6 @@ class ProjetoLei extends AModel
             return 0;
         }
 
-        if ($opcao == \Votacao\Enum\VotacaoOpcao::ABSTENCAO) {
-            return $this->getAbstencao();
-        }
-
         $query = $this->join('projeto_lei_votacoes', 'projeto_leis.id', 'projeto_lei_votacoes.projeto_lei_id');
         $query->where('projeto_lei_id', $this->id);
         $query->where('opcao', $opcao);

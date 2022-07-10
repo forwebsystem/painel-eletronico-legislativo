@@ -34,12 +34,12 @@ class ProjetoLeiVotacao extends AGadgets
 
     public function getLinha()
     {
-        return 1;
+        return 2;
     }
 
     public function getColumas()
     {
-        return 6;
+        return 4;
     }
 
     public function getTempoRecarregar()

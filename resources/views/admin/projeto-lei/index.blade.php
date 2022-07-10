@@ -20,7 +20,7 @@
                     Listando de Projeto de Lei
                 </h3>
 
-                @include('admin.projetolei._action', [])
+                @include('admin.projeto-lei._action', [])
             
             </div>
 
@@ -51,39 +51,40 @@
                             <td>
                                 @if( $entity->status == \Votacao\Enum\StatusProjeto::AGUARDANDO)
 
-                                    {!! Html::decode( link_to_route('admin.projetolei.avancaProjeto', '<i class="fa fa-legal"></i> <span class="hidden-xs">Iniciar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::EM_VOTACAO], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projeto-lei.avancaProjeto', '<i class="fa fa-legal"></i> <span class="hidden-xs">Iniciar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::EM_VOTACAO], ['class' => 'btn btn-default btn-sm']) ) !!}
 
 
                                 @elseif( $entity->status == \Votacao\Enum\StatusProjeto::EM_VOTACAO  )
 
 
-                                    {!! Html::decode( link_to_route('admin.projetolei.avancaProjeto', '<i class="fa fa-times"></i> <span class="hidden-xs">Finalizar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::FINALIZADO], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projeto-lei.avancaProjeto', '<i class="fa fa-times"></i> <span class="hidden-xs">Finalizar votação</span>', [$entity->id, \Votacao\Enum\StatusProjeto::FINALIZADO], ['class' => 'btn btn-default btn-sm']) ) !!}
 
                                     @endif
                             </td>
 
                             <td>
 
-                                {!! Html::decode( link_to_route('admin.projetolei.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                {!! Html::decode( link_to_route('admin.projeto-lei.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                                 @switch( $entity->status )
 
                                 @case( \Votacao\Enum\StatusProjeto::EM_VOTACAO  )
-                                    {!! Html::decode( link_to_route('admin.projetolei.painelVotacao', '<i class="fa fa-television"></i> <span class="hidden-xs">Painel de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelVotacao']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projeto-lei.painelVotacao', '<i class="fa fa-television"></i> <span class="hidden-xs">Painel de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelVotacao']) ) !!}
 
-                                    {!! Html::decode( link_to_route('admin.projetolei.painelTotal', '<i class="fa fa-object-group"></i> <span class="hidden-xs">Painel de total</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelTotal']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projeto-lei.painelTotalQuorum', '<i class="fa fa-object-group"></i> <span class="hidden-xs">Painel de total Quorum</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelTotalQuorum']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projeto-lei.painelTotal', '<i class="fa fa-object-group"></i> <span class="hidden-xs">Painel de total</span>', [$entity->id], ['class' => 'btn btn-default btn-sm', 'target'=> 'painelTotal']) ) !!}
                                 
                                 @break
                                 
                                 @case( \Votacao\Enum\StatusProjeto::FINALIZADO  )
 
 
-                                    {!! Html::decode( link_to_route('admin.projetolei.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.projeto-lei.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                                 @break
 
                                 @endswitch
-                                {!! Html::decode( link_to_route('admin.projetolei.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                {!! Html::decode( link_to_route('admin.projeto-lei.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                             </td>
                         </tr>
