@@ -28,7 +28,7 @@
             @if( is_null($presencaRegistrada) )
                 {{ \Votacao\Enum\StatusProjeto::getValue( $projetosEmVotacao->status ) }}
             @else
-                Projeto já registrado a presenja
+                Projeto já registrado a presença
             @endif
         </h5>
     </div>
