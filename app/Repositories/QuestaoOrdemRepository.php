@@ -11,5 +11,5 @@ use Prettus\Repository\Contracts\RepositoryInterface;
  */
 interface QuestaoOrdemRepository extends RepositoryInterface
 {
-    //
+    public function getOrdemPedidoEmVotacao();
 }

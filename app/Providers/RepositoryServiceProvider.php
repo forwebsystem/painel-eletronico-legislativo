@@ -5,6 +5,7 @@ namespace Votacao\Providers;
 use Illuminate\Support\ServiceProvider;
 use Votacao\Repositories\ConfiguracaoRepository;
 use Votacao\Repositories\ConfiguracaoAbaRepository;
+use Votacao\Repositories\OrdemPedidoRepository;
 use Votacao\Repositories\UsuarioRepository;
 use Votacao\Repositories\ProjetoLeiRepository;
 use Votacao\Repositories\ProjetoLeiPresencaRepository;
@@ -35,6 +36,7 @@ class RepositoryServiceProvider extends ServiceProvider
             ProjetoLeiPresencaRepository::class,
             ProjetoLeiVotacaoRepository::class,
             QuestaoOrdemRepository::class,
+            OrdemPedidoRepository::class,
             PartidoRepository::class
         ];
 

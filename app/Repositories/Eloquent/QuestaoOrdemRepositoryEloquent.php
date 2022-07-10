@@ -8,6 +8,7 @@ use Votacao\Repositories\QuestaoOrdemRepository;
 use Votacao\Model\QuestaoOrdem;
 use Votacao\Validators\QuestaoOrdemValidator;
 use Votacao\Criteria\ProjetoExcluidoCriteria;
+use Votacao\Enum\StatusProjeto;
 
 /**
  * Class QuestaoOrdemRepositoryEloquent.
@@ -26,7 +27,14 @@ class QuestaoOrdemRepositoryEloquent extends BaseRepository implements QuestaoOr
         return QuestaoOrdem::class;
     }
 
-    
+    public function getOrdemPedidoEmVotacao()
+    {
+        return $this
+            ->makeModel()
+            ->where("status", StatusProjeto::EM_VOTACAO)
+            ->orderBy("data_inicio", "DESC")
+            ->first();
+    }
 
     /**
      * Boot up the repository, pushing criteria

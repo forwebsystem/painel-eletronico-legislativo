@@ -42,7 +42,7 @@ class PresencaSessao extends AGadgets
 
     public function getTempoRecarregar()
     {
-        return is_null($this->plenariaSessao) ? 2 : 0;
+        return 2;
     }
 
     public function html()

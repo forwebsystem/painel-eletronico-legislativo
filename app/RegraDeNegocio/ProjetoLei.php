@@ -19,7 +19,7 @@ class ProjetoLei
 
     public function getProjetoLeiEmVotacao()
     {
-        $projetosEmVotacao = $this->repositorio
+        return $this->repositorio
             ->scopeQuery(function ($query) {
                 return $query
                 ->leftJoin('projeto_lei_presencas', function($query){
@@ -33,10 +33,7 @@ class ProjetoLei
                 ],
                 ['projeto_leis.*', 'projeto_lei_presencas.created_at as data_presenca']
             )
-            ->first()
-        ;
-
-        return $projetosEmVotacao;
+            ->first();
     }
 
     public function registrarPresenca(ProjetoLeiModel $projetoLei)

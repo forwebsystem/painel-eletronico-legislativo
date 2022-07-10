@@ -22,13 +22,13 @@ class QuestaoOrdem extends AModel
         'data_fim',
     ];
 
-    public function presencas()
+    public function pedidos()
     {
-        return $this->hasMany(SessaoPresenca::class);
+        return $this->hasMany(OrdemPedido::class);
     }
 
-    public function presencaUsuario(User $user)
+    public function pedidoUsuario(User $user)
     {
-        return $this->presencas()->where('usuario_id', $user->id)->first();
+        return $this->pedidos()->where('usuario_id', $user->id)->get() ;
     }
 }
