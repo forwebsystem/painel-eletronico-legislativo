@@ -1,11 +1,11 @@
 
 @extends('adminlte::page')
 
-@section('title', 'Criando uma nova Sessões de plenário')
+@section('title', 'Criando uma nova Ponto eletrônico')
 
 @section('content_header')
     <h1 class="box-title">
-        <i class="fa fa-balance-scale"></i> Criando uma novo Sessões de plenário
+        <i class="fa fa-balance-scale"></i> Criando uma novo Ponto eletrônico
     </h1>
 
     
@@ -19,7 +19,7 @@
 
             <div class="box-header with-border">
                 <div class="box-title">
-                    Sessões de plenário
+                    Ponto eletrônico
                 </div>
                 @include('admin.plenario-sessao._action', [])
 

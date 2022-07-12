@@ -36,8 +36,8 @@
             <div class="row">
                 
                 <div class="col-md-12 text-center">
-                    <button type='submit' data-tipo='questaoOrdem' value='2' class='btn btn-lg btn-success'>
-                        Sim
+                    <button type='submit' data-tipo='questaoOrdem' value='2' class='btn btn-lg btn-primary'>
+                        PEDIR
                     </button>
                     <!-- /.description-block -->
                 </div>

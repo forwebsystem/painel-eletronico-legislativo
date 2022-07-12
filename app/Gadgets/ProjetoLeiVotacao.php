@@ -45,11 +45,19 @@ class ProjetoLeiVotacao extends AGadgets
     public function getTempoRecarregar()
     {
         return 2;
-        return is_null($this->projetosEmVotacao) ? 2 : 0;
+    }
+
+    public function getDisplay()
+    {
+        return is_null( $this->projetosEmVotacao ) ? 'none' : 'block';
     }
 
     public function html()
     {
+
+        if( is_null( $this->projetosEmVotacao )):
+            return '';
+        endif;
         $projetosEmVotacao = $this->projetosEmVotacao;
 
         if (is_null($projetosEmVotacao)) {

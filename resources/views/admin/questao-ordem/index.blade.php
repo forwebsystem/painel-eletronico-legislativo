@@ -66,14 +66,13 @@
 
                                 {!! Html::decode( link_to_route('admin.questao-ordem.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
-                                @if( $entity->data_inicio !== null  )
+                                @if( $entity->status == \Votacao\Enum\StatusProjeto::FINALIZADO  )
+                                    {!! Html::decode( link_to_route('admin.questao-ordem.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                @elseif( $entity->data_inicio !== null  )
                                     {!! Html::decode( link_to_route('admin.questao-ordem.painel-total', '<i class="fa fa-check"></i> <span class="hidden-xs">Painel de presença</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 @endif
 
-                                @if( $entity->status == \Votacao\Enum\StatusProjeto::FINALIZADO  )
-                                    {!! Html::decode( link_to_route('admin.questao-ordem.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
-                                @endif
-
+                                
                                 {!! Html::decode( link_to_route('admin.questao-ordem.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
                             </td>

@@ -54,6 +54,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
     Route::get('plenario-sessao/{plenarioSessao}/avanca-projeto/{novoStatus}', ['as' => 'plenario-sessao.avancaProjeto', 'uses' => 'PlenarioSessaoController@atualizarStatusProjeto']);
     Route::get('plenario-sessao/{plenarioSessao}/relatorio', ['as' => 'plenario-sessao.relatorio', 'uses' => 'PlenarioSessaoController@relatorio']);
     Route::get('plenario-sessao/{plenarioSessao}/painel-total', ['as' => 'plenario-sessao.painel-total', 'uses' => 'PlenarioSessaoController@painelTotal']);
+    Route::get('plenario-sessao/{plenarioSessao}/painel', ['as' => 'plenario-sessao.painel', 'uses' => 'PlenarioSessaoController@painel']);
 
     Route::get('questao-ordem/{questaoOrdem}/destroy', ['as' => 'questao-ordem.destroy', 'uses' => 'QuestaoOrdemController@destroy']);
     Route::post('questao-ordem/{questaoOrdem}/registrar-presenca', ['as' => 'questao-ordem.registrarPresenaca', 'uses' => 'QuestaoOrdemController@registrarPresenca']);

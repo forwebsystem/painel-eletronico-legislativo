@@ -22,4 +22,9 @@ abstract class AGadgets implements IGadGet
         return $this->html();
     }
 
+    public function getDisplay()
+    {
+        return 'block';
+    }
+
 }

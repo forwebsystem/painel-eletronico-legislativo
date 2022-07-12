@@ -1,10 +1,10 @@
 @extends('adminlte::page')
 
-@section('title', 'Listando de Sessões de plenário')
+@section('title', 'Listando de Ponto eletrônico')
 
 @section('content_header')
     <h1 class="box-title">
-        <i class="fa fa-balance-scale"></i> Listando de Sessões de plenário
+        <i class="fa fa-balance-scale"></i> Listando de Ponto eletrônico
     </h1>
 
     
@@ -17,7 +17,7 @@
 
             <div class="box-header with-border">
                 <h3 class="box-title">
-                    Listando de Sessões de plenário
+                    Listando de Ponto eletrônico
                 </h3>
 
                 @include('admin.plenario-sessao._action', [])
@@ -66,12 +66,11 @@
 
                                 {!! Html::decode( link_to_route('admin.plenario-sessao.edit', '<i class="fa fa-edit"></i> <span class="hidden-xs">Editar</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 
-                                @if( $entity->data_inicio !== null  )
-                                    {!! Html::decode( link_to_route('admin.plenario-sessao.painel-total', '<i class="fa fa-check"></i> <span class="hidden-xs">Painel de presença</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
-                                @endif
-
                                 @if( $entity->status == \Votacao\Enum\StatusProjeto::FINALIZADO  )
                                     {!! Html::decode( link_to_route('admin.plenario-sessao.relatorio', '<i class="fa fa-download"></i> <span class="hidden-xs">Relatório de votação</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                @elseif( $entity->data_inicio !== null  )
+                                    {!! Html::decode( link_to_route('admin.plenario-sessao.painel-total', '<i class="fa fa-check"></i> <span class="hidden-xs">Total de presença</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
+                                    {!! Html::decode( link_to_route('admin.plenario-sessao.painel', '<i class="fa fa-television"></i> <span class="hidden-xs">Painel de presença</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}
                                 @endif
 
                                 {!! Html::decode( link_to_route('admin.plenario-sessao.destroy', '<i class="fa fa-trash-o"></i> <span class="hidden-xs">Excluir</span>', [$entity->id], ['class' => 'btn btn-default btn-sm']) ) !!}

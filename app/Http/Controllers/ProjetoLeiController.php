@@ -232,19 +232,23 @@ class ProjetoLeiController extends AController
     public function relatorio(ProjetoLei $projetoLei)
     {
 
+        $totalSim = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count();
+        $totalNao = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count();
+        $totalAbstencao = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count();
+
         $totais = [
             [
                 'texto' => 'Sim',
-                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count(),
+                'total' => $totalSim,
             ], [
                 'texto' => 'Não',
-                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count(),
+                'total' => $totalNao,
             ], [
                 'texto' => 'Abstenção',
-                'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count(),
+                'total' => $totalAbstencao,
             ], [
                 'texto' => 'Quorum',
-                'total' => $projetoLei->getPresencas()->count(),
+                'total' => ($totalSim+$totalNao+$totalAbstencao),
             ], 
         ];
 

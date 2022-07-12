@@ -58,6 +58,8 @@ $(function () {
                     .find('.box-body')
                     .html(result.html); 
 
+                linhaGadget.find('[data-nome=' + gadget['nome'] + ']').css('display', result['display']);
+
                 if (result['recarregar_em'] > 0) {
                     setTimeout(carregarConteudoGadget, 1000 * result['recarregar_em']);
                 }

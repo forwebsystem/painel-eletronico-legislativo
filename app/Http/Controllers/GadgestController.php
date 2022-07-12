@@ -28,7 +28,8 @@ class GadgestController extends AController
                         'columas' => $gadget->getColumas(),
                         'titulo' => $gadget->getTitulo(),
                         'nome' => $gadget->getNome(),
-                        'recarregar_em' => $gadget->getTempoRecarregar()
+                        'recarregar_em' => $gadget->getTempoRecarregar(),
+                        'display' => $gadget->getDisplay()
                     ]
                 );
 
@@ -50,7 +51,8 @@ class GadgestController extends AController
         return response()->json([
             'valid' => true,
             'html' => html_entity_decode($gadget->html()),
-            'recarregar_em' => $gadget->getTempoRecarregar()
+            'recarregar_em' => $gadget->getTempoRecarregar(),
+            'display' => $gadget->getDisplay()
         ]);
     }
 }

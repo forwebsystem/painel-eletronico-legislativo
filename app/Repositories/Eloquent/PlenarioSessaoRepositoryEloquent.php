@@ -4,6 +4,7 @@ namespace Votacao\Repositories\Eloquent;
 
 use Ferramentas\Repositories\Eloquent\ABaseRepository;
 use Prettus\Repository\Criteria\RequestCriteria;
+use Votacao\Criteria\ProjetoExcluidoCriteria;
 use Votacao\Enum\StatusProjeto;
 use Votacao\Repositories\PlenarioSessaoRepository;
 use Votacao\Model\PlenarioSessao;
@@ -41,5 +42,6 @@ class PlenarioSessaoRepositoryEloquent extends ABaseRepository implements Plenar
     public function boot()
     {
         $this->pushCriteria(app(RequestCriteria::class));
+        $this->pushCriteria(app(ProjetoExcluidoCriteria::class));
     }
 }

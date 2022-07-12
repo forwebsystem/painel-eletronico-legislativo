@@ -3,6 +3,7 @@
 namespace Votacao\Model;
 
 use Ferramentas\Model\AModel;
+use Votacao\Enum\VotacaoOpcao;
 
 /**
  * Class ProjetoLei.
@@ -36,6 +37,15 @@ class ProjetoLei extends AModel
     public function votacao()
     {
         return $this->hasMany(ProjetoLeiVotacao::class);
+    }
+
+    public function getOpcaoTotal()
+    {
+        $total = 0;
+        foreach ( VotacaoOpcao::lists() as $opcao ):
+            $total += $this->getOpcao($opcao);
+        endforeach;
+        return $total;
     }
 
     public function getOpcao(string $opcao)

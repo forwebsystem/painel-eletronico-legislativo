@@ -26,6 +26,8 @@ interface IGadGet
 
     public function getTempoRecarregar();
 
+    public function getDisplay();
+    
     public function html();
 
 

@@ -8,9 +8,10 @@
 
 <div class="info-box-content">
     <div class="alert alert-info alert-dismissible">
-        <h4><i class="icon fa fa-commenting"></i> Seja Bem Vindo!
-    </h4>
-    {{ Auth::user()->name }}
+        <h5>
+            Ola, {{ Auth::user()->name }}
+        </h4>
+        
     </div>
 </div>
         <!-- /.info-box-content -->

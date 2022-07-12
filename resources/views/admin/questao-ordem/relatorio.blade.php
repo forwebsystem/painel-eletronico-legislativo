@@ -11,7 +11,8 @@
             <div class="box-header with-border">
                 <h3 class="box-title text-uppercase">
                     {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
-                    {{ $plenarioSessao->numero_lei }} {{ $plenarioSessao->titulo }}
+                    {{ $questaoOrdem->data_inicio->format('d/m/Y H:i:s') }} - {{ $questaoOrdem->titulo }}
+
                 </h3>
             </div>
         <!-- /.box-header -->
@@ -24,12 +25,12 @@
                   <th class='col-md-2'>Opção escolhida</th>
                 </tr>
                 
-                    @foreach($plenarioSessao->presencas()->get() as $presenca )
-                           
+                    @foreach($questaoOrdem->pedidos()->orderBy('ordem', 'asc')->get() as $pedido )
+
                         <tr>
-                            <td class="text-uppercase">{{ $presenca->usuario->name  }}</td>
+                            <td class="text-uppercase">{{ $pedido->ordem }}º) {{ $pedido->usuario->name  }}</td>
                             <td>
-                                <span>{{ $presenca->created_at->format('d/m/Y H:i:s') }}</span>
+                                <span>{{ $pedido->created_at->format('d/m/Y H:i:s') }}</span>
                             </td>
                         </tr>
                         

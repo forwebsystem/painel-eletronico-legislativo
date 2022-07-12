@@ -1,10 +1,10 @@
 @extends('adminlte::page')
 
-@section('title', 'Editando uma Sessões de plenário')
+@section('title', 'Editando uma Ponto eletrônico')
 
 @section('content_header')
     <h1 class="box-title">
-        <i class="fa fa-balance-scale"></i> Editando uma Sessões de plenário
+        <i class="fa fa-balance-scale"></i> Editando uma Ponto eletrônico
     </h1>
 
     
@@ -18,7 +18,7 @@
 
             <div class="box-header with-border">
                 <div class="box-title">
-                    Sessões de plenário - <b>{{ $entity->titulo }}</b>
+                    Ponto eletrônico - <b>{{ $entity->titulo }}</b>
                 </div>
                 @include('admin.plenario-sessao._action', ['id' => $entity->id])
 

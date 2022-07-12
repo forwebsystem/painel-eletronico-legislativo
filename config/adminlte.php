@@ -122,7 +122,7 @@ return [
             'name' => 'projetosDeLeis'
         ],
         [
-            'text' => 'Plenário Sessão',
+            'text' => 'Ponto eletrônico',
             'route'  => 'admin.plenario-sessao.index',
             'icon' => 'tasks',
             'name' => 'plenarioSessao'

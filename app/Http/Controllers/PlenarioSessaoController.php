@@ -89,6 +89,11 @@ class PlenarioSessaoController extends AController
         return view("{$this->route}.painel-total", compact('plenarioSessao'));
     }
 
+    public function painel(PlenarioSessao $plenarioSessao)
+    {
+        return view("{$this->route}.painel", compact('plenarioSessao'));
+    }
+
     public function atualizarStatusProjeto(PlenarioSessao $plenarioSessao, $status)
     {
         

@@ -45,9 +45,22 @@ class PresencaSessao extends AGadgets
         return 2;
     }
 
+    public function getDisplay()
+    {
+        return $this->plenariaSessao == null ||
+        $this->plenariaSessao->presencaUsuario(auth()->user()) != null ? 'none' : 'block';
+    }
+
     public function html()
     {
-        
+
+        if (
+            $this->plenariaSessao == null ||
+            $this->plenariaSessao->presencaUsuario(auth()->user()) != null
+        ) :
+            return '';
+        endif;
+
         return view('gadgets.plenariaSessao', [
             'plenariaSessao' => $this->plenariaSessao,
             'presencaRegistrada' => $this->plenariaSessao == null ? null : $this->plenariaSessao->presencaUsuario(auth()->user()),

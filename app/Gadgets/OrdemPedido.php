@@ -45,8 +45,17 @@ class OrdemPedido extends AGadgets
         return 2;
     }
 
+    public function getDisplay()
+    {
+        return is_null( $this->questaoOrdem ) ? 'none' : 'block';
+    }
+    
     public function html()
     {
+
+        if( is_null( $this->questaoOrdem )):
+            return '';
+        endif;
         
         return view('gadgets.questaoOrdem', [
             'questaoOrdem' => $this->questaoOrdem,
