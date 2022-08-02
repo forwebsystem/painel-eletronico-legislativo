@@ -22,6 +22,7 @@ class OrdemPedido extends AGadgets
 
     public function ativo()
     {
+        return false;
         return \Auth::user()->tipo_usuario == \Votacao\Enum\TipoUsuario::PARLAMENTAR;
     }
 
