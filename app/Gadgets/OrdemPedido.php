@@ -42,7 +42,8 @@ class OrdemPedido extends AGadgets
 
     public function getTempoRecarregar()
     {
-        return 2;
+        return is_null($this->questaoOrdem) ? 2 : 0;
+
     }
 
     public function getDisplay()
