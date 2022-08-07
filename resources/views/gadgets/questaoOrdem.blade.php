@@ -22,7 +22,10 @@
     
     <div class="widget-user-header bg-aqua-active">
         <h3 class="widget-user-username">
-            {{ $questaoOrdem->data_inicio->format('d/m/Y') . ' - ' .$questaoOrdem->titulo  }}
+            @if ($questaoOrdem->data_inicio != null)
+                {{ $questaoOrdem->data_inicio->format('d/m/Y') . ' - '  }}
+            @endif
+            {{ $questaoOrdem->titulo  }}
         </h3>
         <nav class="nav">
             @foreach ($questaoOrdem->pedidoUsuario(auth()->user()) as $pedido)
