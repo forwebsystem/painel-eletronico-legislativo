@@ -50,7 +50,7 @@ class Votacao extends AGadgets
 
     public function getTempoRecarregar()
     {
-        return 3;
+        return 5;
     }
 
     public function getDisplay()
@@ -89,7 +89,7 @@ class Votacao extends AGadgets
             $this->display = 'none';
             return '';
         }
-        
+
         $tamanho = 12 / count($gadgets);
 
         $html = implode('</div> <div class="col-xs-' . $tamanho . '">', $gadgets);
