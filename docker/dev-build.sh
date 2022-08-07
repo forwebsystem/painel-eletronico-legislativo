@@ -71,7 +71,7 @@ echo "" > $(pwd)/docker/web/docker-php-ext-tideways_xhprof.ini
 echo "=> CRIANDO MYSQL"
 
 docker rm -f mysql
-docker run  -d -p 3306:3306 --net dev -v /var/opt/mysql5.5.62/:/var/lib/mysql -e MYSQL_ROOT_HOST='%' -e MYSQL_ROOT_PASSWORD=$VAR_MYSQL_SENHA --name mysql mysql:5.7.34
+docker run  -d -p 3306:3306 --net dev -v /var/opt/mysql8/:/var/lib/mysql -v /var/opt/mysql.conf.d/:/etc/mysql/mysql.conf.d -e MYSQL_ROOT_HOST='%' -e MYSQL_ROOT_PASSWORD=$VAR_MYSQL_SENHA --name mysql mysql:8
 
 echo "=> CRIANDO REDIS"
 
