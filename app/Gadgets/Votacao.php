@@ -136,8 +136,9 @@ class Votacao extends AGadgets
             return '';
         }
 
-        $presencaRegistrada = null;
-
-        return view('gadgets.projetoLeiVotacao', compact('projetosEmVotacao', 'presencaRegistrada'))->render();
+        return view('gadgets.projetoLeiVotacao', [
+            'projetosEmVotacao' => $this->projetosEmVotacao, 
+            'presencaRegistrada' => null
+        ])->render();
     }
 }
