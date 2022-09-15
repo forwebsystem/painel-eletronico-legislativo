@@ -21,7 +21,7 @@
                 <tbody>
                 <tr>
                   <th>Parlamentar</th>
-                  <th class='col-md-2'>Opção escolhida</th>
+                  <th class='col-md-2'>Hora registrada</th>
                 </tr>
                 
                     @foreach($plenarioSessao->presencas()->get() as $presenca )
@@ -29,7 +29,13 @@
                         <tr>
                             <td class="text-uppercase">{{ $presenca->usuario->name  }}</td>
                             <td>
-                                <span>{{ $presenca->created_at->format('d/m/Y H:i:s') }}</span>
+                                <span>
+                                    @if ($presenca->created_at)
+                                        {{ $presenca->created_at->format('d/m/Y H:i:s') }}
+                                    @else
+                                        Sem presença                                    
+                                    @endif
+                                </span>
                             </td>
                         </tr>
                         
