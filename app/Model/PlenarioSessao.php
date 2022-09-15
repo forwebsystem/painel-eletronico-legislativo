@@ -27,7 +27,12 @@ class PlenarioSessao extends AModel
     {
         return SessaoPresenca::from('users')
             ->select(['sessao_presencas.*', 'users.id as usuario_id'])
-            ->leftJoin('sessao_presencas', 'users.id', '=', 'sessao_presencas.usuario_id')
+            ->leftJoin(
+                'sessao_presencas',
+                fn ($query) => $query
+                    ->where('users.id', \DB::raw('`sessao_presencas`.`usuario_id`'))
+                    ->where('plenario_sessao_id', $this->id)
+            )
             ->where('users.tipo_usuario', TipoUsuario::PARLAMENTAR)
             ->where(
                 fn ($query) =>
