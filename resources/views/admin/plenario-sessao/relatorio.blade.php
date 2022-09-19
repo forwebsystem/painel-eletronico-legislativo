@@ -24,7 +24,7 @@
                   <th class='col-md-2'>Hora registrada</th>
                 </tr>
                 
-                    @foreach($plenarioSessao->presencas()->get() as $presenca )
+                    @foreach($plenarioSessao->sessaoPresencas()->get() as $presenca )
                            
                         <tr>
                             <td class="text-uppercase">{{ $presenca->usuario->name  }}</td>

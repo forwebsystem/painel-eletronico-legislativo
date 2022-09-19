@@ -25,6 +25,11 @@ class PlenarioSessao extends AModel
 
     public function presencas()
     {
+        return $this->hasMany(SessaoPresenca::class);
+    }
+
+    public function sessaoPresencas()
+    {
         return SessaoPresenca::from('users')
             ->select(['sessao_presencas.*', 'users.id as usuario_id'])
             ->leftJoin(
