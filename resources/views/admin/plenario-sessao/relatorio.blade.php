@@ -17,8 +17,8 @@
         <!-- /.box-header -->
   
             <div class="box-body">
-              <table class="table table-bordered">
-                <tbody>
+              <table class="table">
+                <tbody class="table-bordered">
                 <tr>
                   <th>Parlamentar</th>
                   <th class='col-md-2'>Hora registrada</th>
@@ -42,6 +42,17 @@
                     @endforeach
 
                  </tbody>
+                
+                <tr>
+                    <td colspan="2" class="text-uppercase" style="border-bottom: solid #000;">OBSERVAÇÃO</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-bottom: solid #000;"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-bottom: solid #000;"></td>
+                </tr>
+                 
               </table>
               
             </div>

@@ -24,11 +24,11 @@
                 @foreach($plenarioSessao->presencas()->orderBy('created_at', 'asc')->get() as $presenca )
                         
                     <div class="col-md-6">
-                        <div class="description-block text-left text-uppercase" style='padding: 5px 15px'>
+                        <div class="description-block bg-primary text-left text-uppercase" style='padding: 5px 15px'>
                             <h5 style='font-size: {{
                                 \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
                             }}' class="description-header">
-                              {{ $presenca->created_at->format("d/m/Y H:i:s") }} - {{ $presenca->usuario->name  }} - {{ $presenca->usuario->partido->sigla  }} 
+                              {{ $presenca->created_at->format("H:i:s") }} - {{ $presenca->usuario->name  }} - {{ $presenca->usuario->partido->sigla  }} 
                             </h5>
                         </div>
                     </div>

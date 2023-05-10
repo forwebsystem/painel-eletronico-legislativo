@@ -10,7 +10,7 @@
 @stop
 
 @section('content')
-    {{ Html::script('/scripts/admin/gadget/index.js?_id=12') }}
+    {{ Html::script('/scripts/admin/gadget/index.js?_id=13') }}
     <!-- Small boxes (Stat box) -->
     <gadgets class="col-md-12 col-xs-12" style="padding-left:0"></gadgets>
 @stop

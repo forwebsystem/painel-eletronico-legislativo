@@ -137,7 +137,7 @@ var Ajax = function () {
      * @param {boolean}     carregar_load   Se deseja mostrar que esta carregando
      * @returns {void}
      */
-    this.sendJson = function (url, dados, sucesso, fail, carregar_load, type) {
+    this.sendJson = function (url, dados, sucesso, fail, carregar_load, type, erro) {
 
         if (carregar_load === undefined) {
             carregar_load = true;
@@ -179,10 +179,13 @@ var Ajax = function () {
 
                 return false;
             },
-            error: function (error) {
+            error: function (result) {
                 if (carregar_load)
                     loading(false);
 
+                if (sucesso) {
+                    erro(result);
+                }
                 // alertify.error('Erro não encontrado');
             }
         });
