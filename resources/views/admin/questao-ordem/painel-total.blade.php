@@ -12,7 +12,7 @@
             <div class="box-header with-border">
                 <h3 class="box-title text-bold text-info text-uppercase ">
                   {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
-                    {{ $questaoOrdem->data_inicio->format('d/m/Y H:i:s') }} - {{ $questaoOrdem->titulo }}
+                    {{ $questaoOrdem->data_inicio->format('d/m/Y') }} - {{ $questaoOrdem->titulo }}
                 </h3>
             </div>
           <!-- /.box-header -->
@@ -22,7 +22,7 @@
                   @foreach($questaoOrdem->pedidos()->orderBy('ordem', 'asc')->get() as $pedido )
                           
                       <div class="col-md-6">
-                          <div class="description-block bg-primary text-left text-uppercase" style='padding: 5px 15px'>
+                          <div class="description-block bg-green text-left text-uppercase" style='padding: 5px 15px'>
                               <h5 style='font-size: {{
                                   \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
                               }}' class="description-header">
