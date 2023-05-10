@@ -64,6 +64,8 @@ $(function () {
                     setTimeout(carregarConteudoGadget, 1000 * result['recarregar_em']);
                 }
 
+            }, null, null, 'GET', function() {
+                setTimeout(carregarConteudoGadget, 5000);
             })
 
         };
@@ -90,6 +92,8 @@ $(function () {
                 setTimeout(carregarConteudoGadget, 1000 * result['recarregar_em']);
             }
 
+        }, null, null, 'GET', function() {
+            setTimeout(carregarConteudoGadget, 5000);
         })
 
     };

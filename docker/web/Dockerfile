@@ -22,7 +22,7 @@ RUN apt-get update \
 RUN docker-php-ext-install mysqli pdo_mysql
 RUN docker-php-ext-install sockets
 
-RUN curl -sL https://deb.nodesource.com/setup_13.x | bash -
+RUN curl -sL https://deb.nodesource.com/setup_12.x | bash -
 
 RUN apt-get install -y nodejs
 

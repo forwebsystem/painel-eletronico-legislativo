@@ -29,11 +29,12 @@
         </h3>
         <nav class="nav">
             @foreach ($questaoOrdem->pedidoUsuario(auth()->user()) as $pedido)
-                <small class="nav-link disabled">{{ $pedido->ordem }}º</small>
+                <h3 class="nav-link disabled">{{ $pedido->ordem }}º</h3>
             @endforeach
         </nav>
     </div>
 
+    @if($questaoOrdem->pedidoUsuario(auth()->user())->count() == 0)
     {{ Form::model($questaoOrdem, ['route' => ['admin.questao-ordem.registrarPresenaca', $questaoOrdem->id ], 'class' => 'form-horizontal form-label-left', 'method' => 'post']) }}
         <div class="box-footer">
             <div class="row">
@@ -51,6 +52,7 @@
             <!-- /.row -->
         </div>
     {{ Form::close() }}
+    @endif
 
 </div>
 
