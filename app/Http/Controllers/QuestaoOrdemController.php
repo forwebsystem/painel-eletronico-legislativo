@@ -47,6 +47,13 @@ class QuestaoOrdemController extends AController
 
     public function registrarPresenca(QuestaoOrdem $questaoOrdem, OrdemPedidoRepository $ordemPedidoRepository)
     {
+        if( $questaoOrdem->pedidoUsuario(auth()->user())->count() > 0 ){
+            return response()->json([
+                'valid' => true,
+                'mensagem' => 'Pedido já realizado',
+                'dados' => [],
+            ]);
+        }
 
         $dados = [
             'ordem' => OrdemPedido::where('questao_ordem_id',$questaoOrdem->id)->max('ordem') + 1 ,

@@ -9,7 +9,7 @@
 <div class="info-box-content">
     <div class="alert alert-info alert-dismissible">
         <h5>
-            Olá, {{ Auth::user()->name }}
+            Olá, {{ Auth::user()->name }}!
         </h4>
         
     </div>

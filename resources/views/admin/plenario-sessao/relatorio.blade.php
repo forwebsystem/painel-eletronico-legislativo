@@ -44,13 +44,15 @@
                  </tbody>
                 
                 <tr>
-                    <td colspan="2" class="text-uppercase" style="border-bottom: solid #000;">OBSERVAÇÃO</td>
+                    <td colspan="2" class="text-uppercase" style="border-bottom: solid #000;">
+                        OBSERVAÇÃO: {{ $plenarioSessao->descricao }}
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="2" style="border-bottom: solid #000;"></td>
+                    <td colspan="2" style="border-bottom: solid #000; padding-top: 50px;"></td>
                 </tr>
                 <tr>
-                    <td colspan="2" style="border-bottom: solid #000;"></td>
+                    <td colspan="2" style="border-bottom: solid #000; padding-top: 50px;"></td>
                 </tr>
                  
               </table>
