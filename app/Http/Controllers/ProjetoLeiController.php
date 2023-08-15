@@ -22,6 +22,18 @@ class ProjetoLeiController extends AController
         $this->route = 'admin.projeto-lei';
     }
 
+    public function index()
+    {
+
+        $entities = $this->repository->orderBy('data_votacao', 'desc')->orderBy('status', 'asc')->paginate();
+
+        if ($this->isJson()) {
+            return response()->json($entities);
+        }
+
+        return view("{$this->route}.index", compact('entities'));
+    }
+
     public function edit($id)
     {
         try {
