@@ -9,7 +9,7 @@
         <div class="box box-danger">
 
             <div class="box-header with-border">
-                <h3 class="box-title text-info text-uppercase" style='font-size: {{
+                <h3 class="box-title text-light text-uppercase" style='font-size: {{
                                 \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_fonte', '15px')
                             }}'>
                     {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
@@ -59,6 +59,6 @@
 <script>
     var tempoReload = '{{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_resultado_tempo_recarregar','5')}}';
     setTimeout(function(){
-         location.reload();
+        location.reload();
     }, tempoReload * 1000);
 </script>

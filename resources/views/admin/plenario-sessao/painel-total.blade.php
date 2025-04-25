@@ -10,7 +10,7 @@
         <div class="box box-danger">
 
             <div class="box-header with-border">
-                <h3 class="box-title text-bold text-info text-uppercase ">
+                <h3 class="box-title text-bold text-light text-uppercase ">
                   {{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('titulo_plenario')}} <br />
                     {{ $plenarioSessao->data_inicio->format('d/m/Y H:i:s') }} - {{ $plenarioSessao->titulo }}
                 </h3>

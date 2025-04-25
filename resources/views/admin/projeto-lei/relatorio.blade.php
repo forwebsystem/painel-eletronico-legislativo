@@ -48,7 +48,7 @@
                             @default
                                 @php 
                                     $bgColor = 'bg-gray';
-                                    $voto = 'ABS';
+                                    $voto = 'Vereador ausente';
                                 @endphp
                                 @break
                         @endswitch

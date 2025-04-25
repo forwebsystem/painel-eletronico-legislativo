@@ -31,7 +31,7 @@
                 <table class="table table-bordered table-striped">
                     <thead>
                     <tr>
-                        <td class="col-md-2">Numero da Lei</td>
+                        <td class="col-md-2">Numero da sessão</td>
                         <td class="col-md-4">Titulo</td>
                         <td class="col-md-2">Status</td>
                         <td class="col-md-1">Ir para</td>
