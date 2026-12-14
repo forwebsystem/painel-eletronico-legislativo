@@ -49,6 +49,8 @@
                                 @php 
                                     $bgColor = 'bg-gray';
                                     $voto = 'Vereador ausente';
+                                    // Presidente da Câmara (GILSÃO MEU POVO, users.id 18): não vota quando preside
+                                    if (stripos($usuario->name, 'gils') !== false) { $voto = 'Presidindo a sessão'; }
                                 @endphp
                                 @break
                         @endswitch
