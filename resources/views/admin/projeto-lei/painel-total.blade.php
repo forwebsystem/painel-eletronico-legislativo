@@ -22,7 +22,7 @@
               @foreach ($totais as $total)
                   
                 <div class="col-sm-{{$total['columas']}} " >
-                  <div class="description-block {{$total['classe']}}" >
+                  <div data-contador="{{ $total['chave'] }}" class="description-block {{$total['classe']}}" >
                     <h5 style='font-size: {{
                       \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_fonte', '15px')
                   }}' class="description-header">{{ $total['total'] }}</h5>
@@ -57,8 +57,28 @@
 </style>
 
 <script>
-    var tempoReload = '{{ \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_tempo_recarregar','5')}}';
-    setTimeout(function(){
-         location.reload();
-    }, tempoReload * 1000);
+    // Polling JSON (sem reload da pagina). Sai da tela (reload) se o status deixar de ser EV, 401/erro repetido, ou a cada 5 min.
+    (function () {
+        var intervalo = {{ (float) \Ferramentas\Configuracao\CamposConfiguracao::getConfiguracao('painel_total_tempo_recarregar','5') }} * 1000;
+        var url = '{{ route('admin.projeto-lei.painelDados', [$projetoLei->id], false) }}';
+        var modo = '{{ $modoQuorum ? 'quorum' : 'total' }}';
+        var falhas = 0;
+        setTimeout(function () { location.reload(); }, 300000);
+        function tick() {
+            fetch(url, {credentials: 'same-origin', headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'}})
+                .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+                .then(function (d) {
+                    if (d.status !== 'EV') return location.reload();
+                    falhas = 0;
+                    document.querySelectorAll('[data-contador]').forEach(function (el) {
+                        var h = el.querySelector('.description-header');
+                        var v = String(d[modo][el.getAttribute('data-contador')]);
+                        if (h.textContent !== v) h.textContent = v;
+                    });
+                })
+                .catch(function (e) { if (e === 401 || e === 404 || ++falhas >= 3) location.reload(); })
+                .then(function () { setTimeout(tick, intervalo); });
+        }
+        setTimeout(tick, intervalo);
+    })();
 </script>

@@ -119,6 +119,7 @@ class ProjetoLeiController extends AController
         ];
 
         $projetoLeiPresenca = $projetoLeiVotacaoRepository->create($dados);
+        \Cache::forget("painel-dados.{$projetoLei->id}");
 
         return response()->json([
             'valid' => true,
@@ -150,21 +151,25 @@ class ProjetoLeiController extends AController
 
         $totais = [
             [
+                'chave' => 'sim',
                 'texto' => 'SIM',
                 'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count(),
                 'classe' => 'bg-green',
                 'columas' => '4'
             ], [
+                'chave' => 'nao',
                 'texto' => 'NÃO',
                 'total' => $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count(),
                 'classe' => 'bg-red',
                 'columas' => '4'
             ], [
+                'chave' => 'abstencao',
                 'texto' => 'Abstenção',
                 'total' => $projetoLei->getAbstencao()->count(),
                 'classe' => 'bg-yellow',
                 'columas' => '4'
             ], [
+                'chave' => 'quorum',
                 'texto' => 'Quorum',
                 'total' => $projetoLei->getPresencas()->count(),
                 'classe' => 'bg-gray',
@@ -172,7 +177,9 @@ class ProjetoLeiController extends AController
             ], 
         ];
 
-        return view("{$this->route}.painel-total", compact('projetoLei', 'totais'));
+        $modoQuorum = true;
+
+        return view("{$this->route}.painel-total", compact('projetoLei', 'totais', 'modoQuorum'));
     }
 
     public function painelTotal(ProjetoLei $projetoLei)
@@ -190,21 +197,25 @@ class ProjetoLeiController extends AController
 
         $totais = [
             [
+                'chave' => 'sim',
                 'texto' => 'SIM',
                 'total' => $totalSim,
                 'classe' => 'bg-green',
                 'columas' => '4'
             ], [
+                'chave' => 'nao',
                 'texto' => 'NÃO',
                 'total' => $totalNao,
                 'classe' => 'bg-red',
                 'columas' => '4'
             ], [
+                'chave' => 'abstencao',
                 'texto' => 'Abstenção',
                 'total' => $totalAbstencao,
                 'classe' => 'bg-yellow',
                 'columas' => '4'
             ], [
+                'chave' => 'quorum',
                 'texto' => 'Quorum',
                 'total' => ($totalSim+$totalNao+$totalAbstencao),
                 'classe' => 'bg-gray',
@@ -212,7 +223,35 @@ class ProjetoLeiController extends AController
             ], 
         ];
 
-        return view("{$this->route}.painel-total", compact('projetoLei', 'totais'));
+        $modoQuorum = false;
+
+        return view("{$this->route}.painel-total", compact('projetoLei', 'totais', 'modoQuorum'));
+    }
+
+    // JSON leve para o polling dos paineis (so o que muda durante a votacao). Cache de 1s por projeto.
+    public function painelDados(ProjetoLei $projetoLei)
+    {
+        $dados = \Cache::remember("painel-dados.{$projetoLei->id}", 1, function () use ($projetoLei) {
+            $sim = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::SIM)->count();
+            $nao = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::NAO)->count();
+            $abs = $projetoLei->getOpcao(\Votacao\Enum\VotacaoOpcao::ABSTENCAO)->count();
+
+            return [
+                'status' => $projetoLei->status,
+                // painel-total: quorum = votos computados
+                'total' => ['sim' => $sim, 'nao' => $nao, 'abstencao' => $abs, 'quorum' => $sim + $nao + $abs],
+                // painel-total-quorum: quorum = presencas, abstencao = presentes sem voto ou abstencao
+                'quorum' => [
+                    'sim' => $sim,
+                    'nao' => $nao,
+                    'abstencao' => $projetoLei->getAbstencao()->count(),
+                    'quorum' => $projetoLei->getPresencas()->count(),
+                ],
+                'votos' => (object) $projetoLei->votacao()->pluck('opcao', 'usuario_id')->all(),
+            ];
+        });
+
+        return response()->json($dados);
     }
 
     public function atualizarStatusProjeto(ProjetoLei $projetoLei, $status)
@@ -237,6 +276,7 @@ class ProjetoLeiController extends AController
 
         $projetoLei->status = $status;
         $projetoLei->save();
+        \Cache::forget("painel-dados.{$projetoLei->id}");
 
         return redirect()->back()->with('message', 'Projeto atualizado com sucesso');
     }
@@ -256,9 +296,11 @@ class ProjetoLeiController extends AController
                 'texto' => 'Não',
                 'total' => $totalNao,
             ], [
+                'chave' => 'abstencao',
                 'texto' => 'Abstenção',
                 'total' => $totalAbstencao,
             ], [
+                'chave' => 'quorum',
                 'texto' => 'Quorum',
                 'total' => ($totalSim+$totalNao+$totalAbstencao),
             ], 
