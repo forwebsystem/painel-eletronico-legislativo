@@ -40,3 +40,17 @@ Conclusões:
 - O que mais pesa é a configuração: Debugbar/APP_DEBUG e a falta de OPcache multiplicam a CPU por ~10.
 - Com o ambiente correto, o JSON reduz ~25% da CPU média do app e praticamente elimina as recargas de HTML, sem piorar a latência.
 - A carga que sobra vem principalmente de `gadgets/html/Votacao` (a home do vereador, recarregada a cada 5s).
+
+## Rodada 3: flags de prod (APP_ENV=production, APP_DEBUG=false, file cache/session), 2 CPUs, com e sem OPcache
+
+| cenário | CPU app média / p95 / max % | latência painel-votacao média / p95 (ms) | POST /votar média (ms) |
+|---|---|---|---|
+| reload de página, sem OPcache (= prod hoje) | 54.7 / 105.8 / 200.6 | 776 / 1245 | 112 |
+| JSON, sem OPcache | 56.5 / 113.6 / 197.7 | 723 / 1171 | 119 |
+| reload de página, com OPcache (rodada 2) | 11.5 / 22.2 / 25.0 | 647 / 1112 | 45 |
+| JSON, com OPcache (rodada 2) | 8.7 / 20.3 / 32.2 | 566 / 1036 | 44 |
+
+Conclusões:
+- Sem OPcache, o JSON não reduz CPU: o custo de cada requisição é dominado pela compilação do Laravel, e o número de requisições por segundo é parecido.
+- O OPcache corta ~5x a CPU do app. É a mudança de maior impacto.
+- O JSON só reduz CPU (~25%) com o OPcache ligado. Ele também tira as recargas de página e diminui a latência.

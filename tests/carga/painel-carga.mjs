@@ -123,10 +123,12 @@ async function main() {
   const vers = sql(`select id,email,name from users where tipo_usuario='PL' order by id limit ${C.vereadores}`).split('\n').map(l => { const [id, email, name] = l.split('\t'); return { id, email, name }; });
   if (vers.length < C.vereadores) throw new Error('vereadores insuficientes no banco');
 
-  const browser = await chromium.launch({ headless: !C.headed });
+  // HEADED=1 mostra só os telões (painéis de apuração); admin e vereadores rodam ocultos
+  const browser = await chromium.launch({ headless: true });
+  const telaBrowser = C.headed ? await chromium.launch({ headless: false, args: ['--start-maximized'] }) : browser;
   console.log('login...');
   const admin = await login(browser, C.adminUser);
-  const telList = []; for (let i = 0; i < C.teloes; i++) telList.push(await login(browser, C.adminUser)); // login sequencial: setup nao deve competir com a medicao
+  const telList = []; for (let i = 0; i < C.teloes; i++) telList.push(await login(telaBrowser, C.adminUser)); // login sequencial: setup nao deve competir com a medicao
   // pageerror 'parents' = bug conhecido do app (carregarConteudoGadget indefinido apos votar): ignorado
   const vs = []; for (const v of vers) { const s = await login(browser, v.email); Object.assign(s, v); s.page.on('pageerror', e => { if (!/parents/.test(e.message)) err(`pageerror ${v.email}: ${e.message}`); }); vs.push(s); }
   await Promise.all(vs.map(v => v.page.goto(C.base + '/home')));
@@ -216,6 +218,7 @@ async function main() {
   await stats.stop();
   const reqs = parseAccessLog(sinceIso).filter(r => r.t >= tStart - 1000 && r.t <= tEnd + 1000);
   await browser.close();
+  if (telaBrowser !== browser) await telaBrowser.close();
   if (C.reset) resetDb();
 
   // ---- agregacao ----
