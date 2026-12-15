@@ -296,11 +296,9 @@ class ProjetoLeiController extends AController
                 'texto' => 'Não',
                 'total' => $totalNao,
             ], [
-                'chave' => 'abstencao',
                 'texto' => 'Abstenção',
                 'total' => $totalAbstencao,
             ], [
-                'chave' => 'quorum',
                 'texto' => 'Quorum',
                 'total' => ($totalSim+$totalNao+$totalAbstencao),
             ], 
