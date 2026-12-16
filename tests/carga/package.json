@@ -1,0 +1,7 @@
+{
+  "name": "painel-carga",
+  "private": true,
+  "type": "module",
+  "scripts": { "carga": "node painel-carga.mjs" },
+  "dependencies": { "playwright": "^1.49.0" }
+}

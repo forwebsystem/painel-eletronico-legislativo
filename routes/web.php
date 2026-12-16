@@ -44,6 +44,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth'], fu
     Route::get('projeto-lei/{projetoLei}/registrar-presenca', ['as' => 'projeto-lei.registrarPresenaca', 'uses' => 'ProjetoLeiController@registrarPresenca']);
     Route::post('projeto-lei/{idProjetoLei}/votar', ['as' => 'projeto-lei.votar', 'uses' => 'ProjetoLeiController@votar']);
     Route::get('projeto-lei/{projetoLei}/painel-votacao', ['as' => 'projeto-lei.painelVotacao', 'uses' => 'ProjetoLeiController@painelVotacao']);
+    Route::get('projeto-lei/{projetoLei}/painel-dados', ['as' => 'projeto-lei.painelDados', 'uses' => 'ProjetoLeiController@painelDados']);
     Route::get('projeto-lei/{projetoLei}/painel-total-quorum', ['as' => 'projeto-lei.painelTotalQuorum', 'uses' => 'ProjetoLeiController@painelTotalQuorum']);
     Route::get('projeto-lei/{projetoLei}/painel-total', ['as' => 'projeto-lei.painelTotal', 'uses' => 'ProjetoLeiController@painelTotal']);
     Route::get('projeto-lei/{projetoLei}/avanca-projeto/{novoStatus}', ['as' => 'projeto-lei.avancaProjeto', 'uses' => 'ProjetoLeiController@atualizarStatusProjeto']);

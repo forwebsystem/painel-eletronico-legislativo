@@ -1,0 +1,1810 @@
+{
+ "label": "json-prodlike",
+ "data": "2026-12-14T22:49:30.071Z",
+ "config": {
+  "base": "http://localhost:8090",
+  "vereadores": 10,
+  "teloes": 3,
+  "projetos": [
+   "3141",
+   "3142"
+  ],
+  "spread": 20,
+  "hold": 60,
+  "headed": false,
+  "label": "json-prodlike",
+  "app": "painel_legislativo_app",
+  "db": "devserver_mysql",
+  "dbPass": "root",
+  "dbName": "painel_legislativo",
+  "adminUser": "admin",
+  "senha": "123456",
+  "reset": true
+ },
+ "duracaoS": 121.988,
+ "rodadas": [
+  {
+   "rodada": 1,
+   "projeto": "3141",
+   "inicio": 1797288570769,
+   "fim": 1797288630792,
+   "votos": 10
+  },
+  {
+   "rodada": 2,
+   "projeto": "3142",
+   "inicio": 1797288631938,
+   "fim": 1797288691998,
+   "votos": 10
+  }
+ ],
+ "contagemRequisicoes": {
+  "total": 1085,
+  "reqPorSeg": 8.894317473849886,
+  "pico": 33,
+  "porTipo": {
+   "painel": {
+    "total": 22,
+    "reqPorSeg": 0.18034560776469816,
+    "pico": 10,
+    "erros5xx": 0
+   },
+   "assets": {
+    "total": 0,
+    "reqPorSeg": 0,
+    "pico": 0,
+    "erros5xx": 0
+   },
+   "outros": {
+    "total": 1063,
+    "reqPorSeg": 8.713971866085188,
+    "pico": 30,
+    "erros5xx": 0
+   }
+  }
+ },
+ "cpuMem": {
+  "painel_legislativo_app": {
+   "amostras": 61,
+   "cpu": {
+    "avg": 8.718524590163934,
+    "p95": 20.28,
+    "max": 32.24
+   },
+   "memMiB": {
+    "avg": 145.61803278688524,
+    "max": 226.6
+   }
+  },
+  "devserver_mysql": {
+   "amostras": 61,
+   "cpu": {
+    "avg": 3.8373770491803283,
+    "p95": 13.83,
+    "max": 14.67
+   },
+   "memMiB": {
+    "avg": 614.38524590164,
+    "max": 614.9
+   }
+  }
+ },
+ "latenciaMs": {
+  "votacao": {
+   "n": 60,
+   "avg": 565.7411598000009,
+   "p95": 1035.6168279999983,
+   "max": 1063.1411430000007
+  },
+  "total": {
+   "n": 60,
+   "avg": 589.715134483334,
+   "p95": 1048.9728450000002,
+   "max": 1123.9647819999955
+  },
+  "respostaVotar": {
+   "n": 20,
+   "avg": 44.299865400000634,
+   "p95": 58.01136899999983,
+   "max": 71.24961799999801
+  }
+ },
+ "erros": [],
+ "nErros": 0,
+ "latencias": [
+  {
+   "rodada": 1,
+   "user": "Bi",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 282.38074399999823
+  },
+  {
+   "rodada": 1,
+   "user": "Bi",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "total",
+   "ms": 180.4294200000004
+  },
+  {
+   "rodada": 1,
+   "user": "Bi",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 385.5915150000001
+  },
+  {
+   "rodada": 1,
+   "user": "Bi",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "total",
+   "ms": 385.5915150000001
+  },
+  {
+   "rodada": 1,
+   "user": "Bi",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 593.1920509999982
+  },
+  {
+   "rodada": 1,
+   "user": "Bi",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "total",
+   "ms": 593.1920509999982
+  },
+  {
+   "rodada": 1,
+   "user": "Tales",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 265.83000600000014
+  },
+  {
+   "rodada": 1,
+   "user": "Tales",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 163.8786820000023
+  },
+  {
+   "rodada": 1,
+   "user": "Tales",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 369.040777000002
+  },
+  {
+   "rodada": 1,
+   "user": "Tales",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 369.040777000002
+  },
+  {
+   "rodada": 1,
+   "user": "Tales",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 576.6413130000001
+  },
+  {
+   "rodada": 1,
+   "user": "Tales",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 576.6413130000001
+  },
+  {
+   "rodada": 1,
+   "user": "Tatá",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 230.55600299999787
+  },
+  {
+   "rodada": 1,
+   "user": "Tatá",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 128.60467900000003
+  },
+  {
+   "rodada": 1,
+   "user": "Tatá",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 333.7667739999997
+  },
+  {
+   "rodada": 1,
+   "user": "Tatá",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 333.7667739999997
+  },
+  {
+   "rodada": 1,
+   "user": "Tatá",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 541.3673099999978
+  },
+  {
+   "rodada": 1,
+   "user": "Tatá",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 541.3673099999978
+  },
+  {
+   "rodada": 1,
+   "user": "Olair",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 975.7032990000007
+  },
+  {
+   "rodada": 1,
+   "user": "Olair",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 975.7032990000007
+  },
+  {
+   "rodada": 1,
+   "user": "Olair",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 150.39529400000174
+  },
+  {
+   "rodada": 1,
+   "user": "Olair",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 150.39529400000174
+  },
+  {
+   "rodada": 1,
+   "user": "Olair",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 357.99582999999984
+  },
+  {
+   "rodada": 1,
+   "user": "Olair",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 357.99582999999984
+  },
+  {
+   "rodada": 1,
+   "user": "Wegn",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 906.938398000002
+  },
+  {
+   "rodada": 1,
+   "user": "Wegn",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 906.938398000002
+  },
+  {
+   "rodada": 1,
+   "user": "Wegn",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 81.6303930000031
+  },
+  {
+   "rodada": 1,
+   "user": "Wegn",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1110.8238180000008
+  },
+  {
+   "rodada": 1,
+   "user": "Wegn",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 289.2309290000012
+  },
+  {
+   "rodada": 1,
+   "user": "Wegn",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 289.2309290000012
+  },
+  {
+   "rodada": 1,
+   "user": "Rosi",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 818.9520100000009
+  },
+  {
+   "rodada": 1,
+   "user": "Rosi",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "total",
+   "ms": 818.9520100000009
+  },
+  {
+   "rodada": 1,
+   "user": "Rosi",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 1022.8374299999996
+  },
+  {
+   "rodada": 1,
+   "user": "Rosi",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1022.8374299999996
+  },
+  {
+   "rodada": 1,
+   "user": "Rosi",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 201.24454100000003
+  },
+  {
+   "rodada": 1,
+   "user": "Rosi",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "total",
+   "ms": 201.24454100000003
+  },
+  {
+   "rodada": 1,
+   "user": "Neto",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 637.9714339999991
+  },
+  {
+   "rodada": 1,
+   "user": "Neto",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 637.9714339999991
+  },
+  {
+   "rodada": 1,
+   "user": "Neto",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 841.8568539999978
+  },
+  {
+   "rodada": 1,
+   "user": "Neto",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 841.8568539999978
+  },
+  {
+   "rodada": 1,
+   "user": "Neto",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 1045.4373969999979
+  },
+  {
+   "rodada": 1,
+   "user": "Neto",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 1045.4373969999979
+  },
+  {
+   "rodada": 1,
+   "user": "clus",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 843.7467639999995
+  },
+  {
+   "rodada": 1,
+   "user": "clus",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "total",
+   "ms": 843.7467639999995
+  },
+  {
+   "rodada": 1,
+   "user": "clus",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 1048.9728450000002
+  },
+  {
+   "rodada": 1,
+   "user": "clus",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1048.9728450000002
+  },
+  {
+   "rodada": 1,
+   "user": "clus",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 226.86041200000182
+  },
+  {
+   "rodada": 1,
+   "user": "clus",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "total",
+   "ms": 124.26433800000086
+  },
+  {
+   "rodada": 1,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 900.6647770000018
+  },
+  {
+   "rodada": 1,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 900.6647770000018
+  },
+  {
+   "rodada": 1,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 1008.2879009999997
+  },
+  {
+   "rodada": 1,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1008.2879009999997
+  },
+  {
+   "rodada": 1,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 288.30156499999794
+  },
+  {
+   "rodada": 1,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 180.46443799999906
+  },
+  {
+   "rodada": 1,
+   "user": "Rober",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 329.4896200000039
+  },
+  {
+   "rodada": 1,
+   "user": "Rober",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "total",
+   "ms": 329.4896200000039
+  },
+  {
+   "rodada": 1,
+   "user": "Rober",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 437.11274400000184
+  },
+  {
+   "rodada": 1,
+   "user": "Rober",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "total",
+   "ms": 437.11274400000184
+  },
+  {
+   "rodada": 1,
+   "user": "Rober",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 641.5507010000038
+  },
+  {
+   "rodada": 1,
+   "user": "Rober",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "total",
+   "ms": 641.5507010000038
+  },
+  {
+   "rodada": 2,
+   "user": "Olair",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 820.9654169999994
+  },
+  {
+   "rodada": 2,
+   "user": "Olair",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 820.9654169999994
+  },
+  {
+   "rodada": 2,
+   "user": "Olair",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 107.45394700000179
+  },
+  {
+   "rodada": 2,
+   "user": "Olair",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 107.45394700000179
+  },
+  {
+   "rodada": 2,
+   "user": "Olair",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 412.4384299999947
+  },
+  {
+   "rodada": 2,
+   "user": "Olair",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 412.4384299999947
+  },
+  {
+   "rodada": 2,
+   "user": "Neto",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 757.1361550000001
+  },
+  {
+   "rodada": 2,
+   "user": "Neto",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "total",
+   "ms": 757.1361550000001
+  },
+  {
+   "rodada": 2,
+   "user": "Neto",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 1063.1411430000007
+  },
+  {
+   "rodada": 2,
+   "user": "Neto",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1063.1411430000007
+  },
+  {
+   "rodada": 2,
+   "user": "Neto",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 348.6091679999954
+  },
+  {
+   "rodada": 2,
+   "user": "Neto",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "total",
+   "ms": 348.6091679999954
+  },
+  {
+   "rodada": 2,
+   "user": "Rosi",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 690.5211700000073
+  },
+  {
+   "rodada": 2,
+   "user": "Rosi",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 690.5211700000073
+  },
+  {
+   "rodada": 2,
+   "user": "Rosi",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 996.5261580000079
+  },
+  {
+   "rodada": 2,
+   "user": "Rosi",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 996.5261580000079
+  },
+  {
+   "rodada": 2,
+   "user": "Rosi",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 281.9941830000025
+  },
+  {
+   "rodada": 2,
+   "user": "Rosi",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 281.9941830000025
+  },
+  {
+   "rodada": 2,
+   "user": "Bi",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 817.1232400000008
+  },
+  {
+   "rodada": 2,
+   "user": "Bi",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 817.1232400000008
+  },
+  {
+   "rodada": 2,
+   "user": "Bi",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 97.06197300000349
+  },
+  {
+   "rodada": 2,
+   "user": "Bi",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1123.9647819999955
+  },
+  {
+   "rodada": 2,
+   "user": "Bi",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 403.6447780000017
+  },
+  {
+   "rodada": 2,
+   "user": "Bi",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 403.6447780000017
+  },
+  {
+   "rodada": 2,
+   "user": "clus",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 520.3816800000059
+  },
+  {
+   "rodada": 2,
+   "user": "clus",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 520.3816800000059
+  },
+  {
+   "rodada": 2,
+   "user": "clus",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 828.6477190000005
+  },
+  {
+   "rodada": 2,
+   "user": "clus",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 828.6477190000005
+  },
+  {
+   "rodada": 2,
+   "user": "clus",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 112.17191699999967
+  },
+  {
+   "rodada": 2,
+   "user": "clus",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 112.17191699999967
+  },
+  {
+   "rodada": 2,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 728.7618249999941
+  },
+  {
+   "rodada": 2,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 728.7618249999941
+  },
+  {
+   "rodada": 2,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 1035.6168279999983
+  },
+  {
+   "rodada": 2,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 1035.6168279999983
+  },
+  {
+   "rodada": 2,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 420.26095100000384
+  },
+  {
+   "rodada": 2,
+   "user": "Roge",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 420.26095100000384
+  },
+  {
+   "rodada": 2,
+   "user": "Rober",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 295.1334360000037
+  },
+  {
+   "rodada": 2,
+   "user": "Rober",
+   "opcao": "1",
+   "telao": 0,
+   "painel": "total",
+   "ms": 295.1334360000037
+  },
+  {
+   "rodada": 2,
+   "user": "Rober",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 601.9884390000079
+  },
+  {
+   "rodada": 2,
+   "user": "Rober",
+   "opcao": "1",
+   "telao": 1,
+   "painel": "total",
+   "ms": 601.9884390000079
+  },
+  {
+   "rodada": 2,
+   "user": "Rober",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 1014.3085870000068
+  },
+  {
+   "rodada": 2,
+   "user": "Rober",
+   "opcao": "1",
+   "telao": 2,
+   "painel": "total",
+   "ms": 1014.3085870000068
+  },
+  {
+   "rodada": 2,
+   "user": "Wegn",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 462.62723600000027
+  },
+  {
+   "rodada": 2,
+   "user": "Wegn",
+   "opcao": "3",
+   "telao": 0,
+   "painel": "total",
+   "ms": 462.62723600000027
+  },
+  {
+   "rodada": 2,
+   "user": "Wegn",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 770.3552360000031
+  },
+  {
+   "rodada": 2,
+   "user": "Wegn",
+   "opcao": "3",
+   "telao": 1,
+   "painel": "total",
+   "ms": 770.3552360000031
+  },
+  {
+   "rodada": 2,
+   "user": "Wegn",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 156.15127800000482
+  },
+  {
+   "rodada": 2,
+   "user": "Wegn",
+   "opcao": "3",
+   "telao": 2,
+   "painel": "total",
+   "ms": 156.15127800000482
+  },
+  {
+   "rodada": 2,
+   "user": "Tatá",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 665.3971619999938
+  },
+  {
+   "rodada": 2,
+   "user": "Tatá",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 665.3971619999938
+  },
+  {
+   "rodada": 2,
+   "user": "Tatá",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 969.9897840000049
+  },
+  {
+   "rodada": 2,
+   "user": "Tatá",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 969.9897840000049
+  },
+  {
+   "rodada": 2,
+   "user": "Tatá",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 255.96770999999717
+  },
+  {
+   "rodada": 2,
+   "user": "Tatá",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 255.96770999999717
+  },
+  {
+   "rodada": 2,
+   "user": "Tales",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "votacao",
+   "ms": 286.3404540000047
+  },
+  {
+   "rodada": 2,
+   "user": "Tales",
+   "opcao": "2",
+   "telao": 0,
+   "painel": "total",
+   "ms": 184.96987400000216
+  },
+  {
+   "rodada": 2,
+   "user": "Tales",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "votacao",
+   "ms": 489.9205539999966
+  },
+  {
+   "rodada": 2,
+   "user": "Tales",
+   "opcao": "2",
+   "telao": 1,
+   "painel": "total",
+   "ms": 489.9205539999966
+  },
+  {
+   "rodada": 2,
+   "user": "Tales",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "votacao",
+   "ms": 900.2853990000003
+  },
+  {
+   "rodada": 2,
+   "user": "Tales",
+   "opcao": "2",
+   "telao": 2,
+   "painel": "total",
+   "ms": 900.2853990000003
+  }
+ ],
+ "statsRaw": [
+  {
+   "t": 1797288570050,
+   "name": "painel_legislativo_app",
+   "cpu": 24.58,
+   "memMiB": 221.7
+  },
+  {
+   "t": 1797288570050,
+   "name": "devserver_mysql",
+   "cpu": 1.57,
+   "memMiB": 614.2
+  },
+  {
+   "t": 1797288572144,
+   "name": "painel_legislativo_app",
+   "cpu": 4.56,
+   "memMiB": 222
+  },
+  {
+   "t": 1797288572144,
+   "name": "devserver_mysql",
+   "cpu": 1.14,
+   "memMiB": 614.2
+  },
+  {
+   "t": 1797288574165,
+   "name": "painel_legislativo_app",
+   "cpu": 32.24,
+   "memMiB": 226.6
+  },
+  {
+   "t": 1797288574165,
+   "name": "devserver_mysql",
+   "cpu": 13.85,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288576173,
+   "name": "painel_legislativo_app",
+   "cpu": 6.46,
+   "memMiB": 215.9
+  },
+  {
+   "t": 1797288576173,
+   "name": "devserver_mysql",
+   "cpu": 1.44,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288578178,
+   "name": "painel_legislativo_app",
+   "cpu": 12.8,
+   "memMiB": 213.4
+  },
+  {
+   "t": 1797288578178,
+   "name": "devserver_mysql",
+   "cpu": 8.85,
+   "memMiB": 614.6
+  },
+  {
+   "t": 1797288580214,
+   "name": "painel_legislativo_app",
+   "cpu": 4.63,
+   "memMiB": 207.2
+  },
+  {
+   "t": 1797288580214,
+   "name": "devserver_mysql",
+   "cpu": 1.35,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288582230,
+   "name": "painel_legislativo_app",
+   "cpu": 5.45,
+   "memMiB": 204.8
+  },
+  {
+   "t": 1797288582230,
+   "name": "devserver_mysql",
+   "cpu": 1.3,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288584234,
+   "name": "painel_legislativo_app",
+   "cpu": 7.33,
+   "memMiB": 203.7
+  },
+  {
+   "t": 1797288584234,
+   "name": "devserver_mysql",
+   "cpu": 2.08,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288586249,
+   "name": "painel_legislativo_app",
+   "cpu": 9,
+   "memMiB": 197.9
+  },
+  {
+   "t": 1797288586249,
+   "name": "devserver_mysql",
+   "cpu": 2.72,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288588303,
+   "name": "painel_legislativo_app",
+   "cpu": 12.92,
+   "memMiB": 189.1
+  },
+  {
+   "t": 1797288588303,
+   "name": "devserver_mysql",
+   "cpu": 8.78,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288590304,
+   "name": "painel_legislativo_app",
+   "cpu": 4.46,
+   "memMiB": 179.1
+  },
+  {
+   "t": 1797288590304,
+   "name": "devserver_mysql",
+   "cpu": 1.34,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288592308,
+   "name": "painel_legislativo_app",
+   "cpu": 6.01,
+   "memMiB": 169
+  },
+  {
+   "t": 1797288592308,
+   "name": "devserver_mysql",
+   "cpu": 1.47,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288594340,
+   "name": "painel_legislativo_app",
+   "cpu": 6.5,
+   "memMiB": 162.4
+  },
+  {
+   "t": 1797288594340,
+   "name": "devserver_mysql",
+   "cpu": 1.56,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288596359,
+   "name": "painel_legislativo_app",
+   "cpu": 5.01,
+   "memMiB": 154.1
+  },
+  {
+   "t": 1797288596359,
+   "name": "devserver_mysql",
+   "cpu": 1.16,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288598363,
+   "name": "painel_legislativo_app",
+   "cpu": 18.77,
+   "memMiB": 145.7
+  },
+  {
+   "t": 1797288598363,
+   "name": "devserver_mysql",
+   "cpu": 12.3,
+   "memMiB": 614.3
+  },
+  {
+   "t": 1797288600379,
+   "name": "painel_legislativo_app",
+   "cpu": 4.01,
+   "memMiB": 140.7
+  },
+  {
+   "t": 1797288600379,
+   "name": "devserver_mysql",
+   "cpu": 1.63,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288602409,
+   "name": "painel_legislativo_app",
+   "cpu": 4.25,
+   "memMiB": 140.7
+  },
+  {
+   "t": 1797288602409,
+   "name": "devserver_mysql",
+   "cpu": 1.14,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288604412,
+   "name": "painel_legislativo_app",
+   "cpu": 4.01,
+   "memMiB": 140.9
+  },
+  {
+   "t": 1797288604412,
+   "name": "devserver_mysql",
+   "cpu": 1.21,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288606417,
+   "name": "painel_legislativo_app",
+   "cpu": 4.64,
+   "memMiB": 136.1
+  },
+  {
+   "t": 1797288606417,
+   "name": "devserver_mysql",
+   "cpu": 1.36,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288608435,
+   "name": "painel_legislativo_app",
+   "cpu": 17.22,
+   "memMiB": 139.2
+  },
+  {
+   "t": 1797288608435,
+   "name": "devserver_mysql",
+   "cpu": 11.52,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288610455,
+   "name": "painel_legislativo_app",
+   "cpu": 5.62,
+   "memMiB": 139.2
+  },
+  {
+   "t": 1797288610455,
+   "name": "devserver_mysql",
+   "cpu": 1.45,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288612462,
+   "name": "painel_legislativo_app",
+   "cpu": 5.6,
+   "memMiB": 139.2
+  },
+  {
+   "t": 1797288612462,
+   "name": "devserver_mysql",
+   "cpu": 1.62,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288614480,
+   "name": "painel_legislativo_app",
+   "cpu": 5.87,
+   "memMiB": 139.5
+  },
+  {
+   "t": 1797288614480,
+   "name": "devserver_mysql",
+   "cpu": 1.38,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288616516,
+   "name": "painel_legislativo_app",
+   "cpu": 4.7,
+   "memMiB": 139.5
+  },
+  {
+   "t": 1797288616516,
+   "name": "devserver_mysql",
+   "cpu": 1.24,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288618522,
+   "name": "painel_legislativo_app",
+   "cpu": 12.84,
+   "memMiB": 139.6
+  },
+  {
+   "t": 1797288618522,
+   "name": "devserver_mysql",
+   "cpu": 10.06,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288620526,
+   "name": "painel_legislativo_app",
+   "cpu": 5.01,
+   "memMiB": 139.7
+  },
+  {
+   "t": 1797288620526,
+   "name": "devserver_mysql",
+   "cpu": 1.21,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288622578,
+   "name": "painel_legislativo_app",
+   "cpu": 4.33,
+   "memMiB": 139.7
+  },
+  {
+   "t": 1797288622578,
+   "name": "devserver_mysql",
+   "cpu": 1.27,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288624587,
+   "name": "painel_legislativo_app",
+   "cpu": 4.39,
+   "memMiB": 139.7
+  },
+  {
+   "t": 1797288624587,
+   "name": "devserver_mysql",
+   "cpu": 1.43,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288626592,
+   "name": "painel_legislativo_app",
+   "cpu": 5.16,
+   "memMiB": 139.8
+  },
+  {
+   "t": 1797288626592,
+   "name": "devserver_mysql",
+   "cpu": 1.15,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288628604,
+   "name": "painel_legislativo_app",
+   "cpu": 18.42,
+   "memMiB": 139.9
+  },
+  {
+   "t": 1797288628604,
+   "name": "devserver_mysql",
+   "cpu": 13.83,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288630666,
+   "name": "painel_legislativo_app",
+   "cpu": 11.33,
+   "memMiB": 141.2
+  },
+  {
+   "t": 1797288630666,
+   "name": "devserver_mysql",
+   "cpu": 3.97,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288632659,
+   "name": "painel_legislativo_app",
+   "cpu": 4.55,
+   "memMiB": 141.2
+  },
+  {
+   "t": 1797288632659,
+   "name": "devserver_mysql",
+   "cpu": 1.31,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288634663,
+   "name": "painel_legislativo_app",
+   "cpu": 5.48,
+   "memMiB": 141.9
+  },
+  {
+   "t": 1797288634663,
+   "name": "devserver_mysql",
+   "cpu": 1.57,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288636698,
+   "name": "painel_legislativo_app",
+   "cpu": 5.76,
+   "memMiB": 142
+  },
+  {
+   "t": 1797288636698,
+   "name": "devserver_mysql",
+   "cpu": 1.63,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288638709,
+   "name": "painel_legislativo_app",
+   "cpu": 20.28,
+   "memMiB": 142.1
+  },
+  {
+   "t": 1797288638709,
+   "name": "devserver_mysql",
+   "cpu": 14.67,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288640714,
+   "name": "painel_legislativo_app",
+   "cpu": 8.41,
+   "memMiB": 142.2
+  },
+  {
+   "t": 1797288640714,
+   "name": "devserver_mysql",
+   "cpu": 2.76,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288642729,
+   "name": "painel_legislativo_app",
+   "cpu": 4.27,
+   "memMiB": 142.2
+  },
+  {
+   "t": 1797288642729,
+   "name": "devserver_mysql",
+   "cpu": 1.46,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288644764,
+   "name": "painel_legislativo_app",
+   "cpu": 5.51,
+   "memMiB": 142.3
+  },
+  {
+   "t": 1797288644764,
+   "name": "devserver_mysql",
+   "cpu": 2.05,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288646767,
+   "name": "painel_legislativo_app",
+   "cpu": 5.49,
+   "memMiB": 142.3
+  },
+  {
+   "t": 1797288646767,
+   "name": "devserver_mysql",
+   "cpu": 1.33,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288648774,
+   "name": "painel_legislativo_app",
+   "cpu": 16.69,
+   "memMiB": 132.4
+  },
+  {
+   "t": 1797288648774,
+   "name": "devserver_mysql",
+   "cpu": 12.95,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288650813,
+   "name": "painel_legislativo_app",
+   "cpu": 5.69,
+   "memMiB": 126.9
+  },
+  {
+   "t": 1797288650813,
+   "name": "devserver_mysql",
+   "cpu": 1.55,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288652821,
+   "name": "painel_legislativo_app",
+   "cpu": 5.58,
+   "memMiB": 116.6
+  },
+  {
+   "t": 1797288652821,
+   "name": "devserver_mysql",
+   "cpu": 1.36,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288654827,
+   "name": "painel_legislativo_app",
+   "cpu": 5.78,
+   "memMiB": 112
+  },
+  {
+   "t": 1797288654827,
+   "name": "devserver_mysql",
+   "cpu": 1.78,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288656853,
+   "name": "painel_legislativo_app",
+   "cpu": 4.27,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288656853,
+   "name": "devserver_mysql",
+   "cpu": 1.17,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288658874,
+   "name": "painel_legislativo_app",
+   "cpu": 12.99,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288658874,
+   "name": "devserver_mysql",
+   "cpu": 9.55,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288660878,
+   "name": "painel_legislativo_app",
+   "cpu": 4.08,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288660878,
+   "name": "devserver_mysql",
+   "cpu": 1.44,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288662885,
+   "name": "painel_legislativo_app",
+   "cpu": 4.36,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288662885,
+   "name": "devserver_mysql",
+   "cpu": 1.15,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288664913,
+   "name": "painel_legislativo_app",
+   "cpu": 5.53,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288664913,
+   "name": "devserver_mysql",
+   "cpu": 1.34,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288666924,
+   "name": "painel_legislativo_app",
+   "cpu": 5.47,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288666924,
+   "name": "devserver_mysql",
+   "cpu": 1.73,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288668930,
+   "name": "painel_legislativo_app",
+   "cpu": 16.59,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288668930,
+   "name": "devserver_mysql",
+   "cpu": 13.36,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288670945,
+   "name": "painel_legislativo_app",
+   "cpu": 5.67,
+   "memMiB": 113.1
+  },
+  {
+   "t": 1797288670945,
+   "name": "devserver_mysql",
+   "cpu": 1.35,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288672982,
+   "name": "painel_legislativo_app",
+   "cpu": 7.42,
+   "memMiB": 115.6
+  },
+  {
+   "t": 1797288672982,
+   "name": "devserver_mysql",
+   "cpu": 1.67,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288674986,
+   "name": "painel_legislativo_app",
+   "cpu": 5.56,
+   "memMiB": 117.7
+  },
+  {
+   "t": 1797288674986,
+   "name": "devserver_mysql",
+   "cpu": 1.25,
+   "memMiB": 614.9
+  },
+  {
+   "t": 1797288676992,
+   "name": "painel_legislativo_app",
+   "cpu": 6.72,
+   "memMiB": 117.8
+  },
+  {
+   "t": 1797288676992,
+   "name": "devserver_mysql",
+   "cpu": 1.62,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288679049,
+   "name": "painel_legislativo_app",
+   "cpu": 20.1,
+   "memMiB": 120.4
+  },
+  {
+   "t": 1797288679049,
+   "name": "devserver_mysql",
+   "cpu": 14.67,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288681056,
+   "name": "painel_legislativo_app",
+   "cpu": 5.26,
+   "memMiB": 120.4
+  },
+  {
+   "t": 1797288681056,
+   "name": "devserver_mysql",
+   "cpu": 1.26,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288683061,
+   "name": "painel_legislativo_app",
+   "cpu": 5.8,
+   "memMiB": 120.4
+  },
+  {
+   "t": 1797288683061,
+   "name": "devserver_mysql",
+   "cpu": 1.47,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288685087,
+   "name": "painel_legislativo_app",
+   "cpu": 6.15,
+   "memMiB": 120.4
+  },
+  {
+   "t": 1797288685087,
+   "name": "devserver_mysql",
+   "cpu": 1.69,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288687115,
+   "name": "painel_legislativo_app",
+   "cpu": 5.82,
+   "memMiB": 120.4
+  },
+  {
+   "t": 1797288687115,
+   "name": "devserver_mysql",
+   "cpu": 1.33,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288689121,
+   "name": "painel_legislativo_app",
+   "cpu": 13.51,
+   "memMiB": 125.5
+  },
+  {
+   "t": 1797288689121,
+   "name": "devserver_mysql",
+   "cpu": 9.02,
+   "memMiB": 614.4
+  },
+  {
+   "t": 1797288691126,
+   "name": "painel_legislativo_app",
+   "cpu": 24.92,
+   "memMiB": 128
+  },
+  {
+   "t": 1797288691126,
+   "name": "devserver_mysql",
+   "cpu": 8.21,
+   "memMiB": 614.4
+  }
+ ]
+}
